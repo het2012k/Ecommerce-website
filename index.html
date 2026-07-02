@@ -1,412 +1,1132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aura | Artisanal Coffee</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
-    <style>
-        /* =========================================
-           CSS VARIABLES & RESET
-        ========================================= */
-        :root {
-            --espresso-dark: #120A07;
-            --espresso-light: #2A1C15;
-            --gold-ambient: #D4AF37;
-            --text-light: #F8F5F0;
-            --text-muted: #A89F98;
-            --transition-smooth: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAISON NOIR — Artisanal Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              50: '#fdf8f0',
+              100: '#f5ead6',
+              200: '#e8d3ad',
+              300: '#d4a574',
+              400: '#c8956a',
+              500: '#b07d4f',
+              600: '#8b5e34',
+              700: '#6b4728',
+              800: '#3d2b1f',
+              900: '#1a0f0a',
+              950: '#0d0705',
+            },
+            gold: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#d4a24e',
+              500: '#c89b4a',
+              600: '#b8860b',
+              700: '#92690a',
+              800: '#6d4f08',
+              900: '#493606',
+            },
+            marble: {
+              50: '#faf9f7',
+              100: '#f5f3ef',
+              200: '#e8e4dc',
+              300: '#d4cec2',
+              400: '#b8b0a0',
+            },
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    /* ===== CUSTOM CURSOR ===== */
+    * {
+      cursor: none !important;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            /* Hide default cursor globally */
-            cursor: none !important;
-        }
+    @media (pointer: coarse) {
+      * { cursor: auto !important; }
+      .cursor-dot, .cursor-ring { display: none !important; }
+    }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--espresso-dark);
-            color: var(--text-light);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: #c89b4a;
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                  height 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+                  background 0.3s ease,
+                  opacity 0.3s ease;
+      mix-blend-mode: normal;
+    }
 
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-        }
+    .cursor-ring {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid rgba(200, 155, 74, 0.4);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                  height 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                  border-color 0.3s ease,
+                  background 0.3s ease,
+                  opacity 0.3s ease;
+    }
 
-        a {
-            text-decoration: none;
-            color: var(--text-light);
-        }
+    .cursor-dot.hovering {
+      width: 60px;
+      height: 60px;
+      background: rgba(200, 155, 74, 0.12);
+      opacity: 1;
+      mix-blend-mode: difference;
+    }
 
-        /* =========================================
-           CUSTOM CURSOR
-        ========================================= */
-        .cursor-dot,
-        .cursor-outline {
-            position: fixed;
-            top: 0;
-            left: 0;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-        }
+    .cursor-ring.hovering {
+      width: 80px;
+      height: 80px;
+      border-color: rgba(200, 155, 74, 0.15);
+      background: rgba(200, 155, 74, 0.05);
+    }
 
-        .cursor-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--gold-ambient);
-        }
+    .cursor-dot.clicking {
+      width: 4px;
+      height: 4px;
+    }
 
-        .cursor-outline {
-            width: 40px;
-            height: 40px;
-            border: 1px solid rgba(212, 175, 55, 0.5);
-            transition: width 0.3s ease-out, height 0.3s ease-out, background-color 0.3s ease-out, border-color 0.3s ease-out;
-            will-change: transform;
-        }
+    .cursor-ring.clicking {
+      width: 30px;
+      height: 30px;
+    }
 
-        /* Hover State for Links & Buttons */
-        .cursor-outline.hovered {
-            width: 70px;
-            height: 70px;
-            background-color: rgba(212, 175, 55, 0.1);
-            border-color: transparent;
-            backdrop-filter: invert(20%) sepia(30%);
-        }
+    /* ===== BASE STYLES ===== */
+    ::selection {
+      background: rgba(200, 155, 74, 0.3);
+      color: #fdf8f0;
+    }
 
-        /* =========================================
-           NAVIGATION
-        ========================================= */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 2rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            transition: background-color 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
-        }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
 
-        header.scrolled {
-            background-color: rgba(18, 10, 7, 0.85);
-            padding: 1rem 5%;
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
+    ::-webkit-scrollbar-track {
+      background: #0d0705;
+    }
 
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            color: var(--gold-ambient);
-        }
+    ::-webkit-scrollbar-thumb {
+      background: #3d2b1f;
+      border-radius: 3px;
+    }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 3rem;
-        }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6b4728;
+    }
 
-        nav a {
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: color var(--transition-smooth);
-            position: relative;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0%;
-            height: 1px;
-            background-color: var(--gold-ambient);
-            transition: width var(--transition-smooth);
-        }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0d0705;
+      color: #e8e4dc;
+      overflow-x: hidden;
+    }
 
-        nav a:hover { color: var(--gold-ambient); }
-        nav a:hover::after { width: 100%; }
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        /* =========================================
-           HERO SECTION
-        ========================================= */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            background: linear-gradient(to bottom, rgba(18, 10, 7, 0.4), rgba(18, 10, 7, 0.9)), 
-                        url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2574&auto=format&fit=crop') center/cover no-repeat;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
 
-        .hero-content {
-            max-width: 800px;
-            padding: 0 2rem;
-            z-index: 2;
-        }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
 
-        .hero h1 {
-            font-size: clamp(3rem, 6vw, 5.5rem);
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-        }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
 
-        .hero h1 span {
-            color: var(--gold-ambient);
-            font-style: italic;
-        }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
 
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 3rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(0) scaleX(1); }
+      50% { opacity: 0.6; transform: translateY(-20px) scaleX(1.2); }
+      100% { opacity: 0; transform: translateY(-40px) scaleX(0.8); }
+    }
 
-        .cta-btn {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            border: 1px solid var(--gold-ambient);
-            background: transparent;
-            color: var(--gold-ambient);
-            font-size: 0.9rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            transition: all var(--transition-smooth);
-            position: relative;
-            overflow: hidden;
-        }
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 
-        .cta-btn:hover {
-            background: var(--gold-ambient);
-            color: var(--espresso-dark);
-        }
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
 
-        /* =========================================
-           FEATURED SECTION
-        ========================================= */
-        .featured {
-            padding: 8rem 5%;
-            background-color: var(--espresso-dark);
-        }
+    .animate-scale-in {
+      opacity: 0;
+      animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 5rem;
-        }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+    .delay-700 { animation-delay: 0.7s; }
+    .delay-800 { animation-delay: 0.8s; }
 
-        .section-header h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
+    /* ===== HERO ===== */
+    .hero-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(13, 7, 5, 0.3) 0%,
+        rgba(13, 7, 5, 0.5) 40%,
+        rgba(13, 7, 5, 0.85) 80%,
+        rgba(13, 7, 5, 1) 100%
+      );
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+    .hero-vignette {
+      box-shadow: inset 0 0 200px rgba(13, 7, 5, 0.8);
+    }
 
-        .grid-item {
-            background-color: var(--espresso-light);
-            border-radius: 4px;
-            overflow: hidden;
-            transition: transform var(--transition-smooth);
-        }
+    /* ===== NAV ===== */
+    .nav-scrolled {
+      background: rgba(13, 7, 5, 0.85) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      border-bottom: 1px solid rgba(200, 155, 74, 0.08) !important;
+    }
 
-        .grid-item:hover {
-            transform: translateY(-10px);
-        }
+    /* ===== SHIMMER TEXT ===== */
+    .text-shimmer {
+      background: linear-gradient(
+        90deg,
+        #c89b4a 0%,
+        #fde047 25%,
+        #c89b4a 50%,
+        #fde047 75%,
+        #c89b4a 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
 
-        .item-img {
-            width: 100%;
-            height: 350px;
-            object-fit: cover;
-            transition: transform 0.8s ease;
-        }
+    /* ===== MARBLE TEXTURE ===== */
+    .marble-texture {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c89b4a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
 
-        .grid-item:hover .item-img {
-            transform: scale(1.05);
-        }
+    /* ===== PRODUCT CARD ===== */
+    .product-card {
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+                  box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
 
-        .item-content {
-            padding: 2rem;
-            text-align: center;
-        }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px -15px rgba(200, 155, 74, 0.15);
+    }
 
-        .item-content h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--gold-ambient);
-        }
+    .product-card:hover .product-image {
+      transform: scale(1.05);
+    }
 
-        .item-content p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
+    .product-image {
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
 
-        /* =========================================
-           RESPONSIVE DESIGN
-        ========================================= */
-        @media (max-width: 768px) {
-            nav ul {
-                display: none; /* In production, add a hamburger menu here */
-            }
-            
-            .cursor-dot, .cursor-outline {
-                display: none; /* Disable custom cursor on touch devices */
-            }
+    /* ===== DIVIDER ===== */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(200, 155, 74, 0.3) 50%,
+        transparent 100%
+      );
+    }
 
-            * {
-                cursor: auto !important;
-            }
-        }
-    </style>
+    /* ===== STEAM ===== */
+    .steam {
+      position: absolute;
+      width: 2px;
+      height: 20px;
+      background: rgba(200, 155, 74, 0.15);
+      border-radius: 50%;
+      filter: blur(3px);
+      animation: steamRise 2s ease-out infinite;
+    }
+
+    /* ===== SCROLL INDICATOR ===== */
+    .scroll-indicator {
+      animation: float 2s ease-in-out infinite;
+    }
+
+    /* ===== SECTION REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== MOBILE NAV ===== */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* ===== AMBIENT GLOW ===== */
+    .ambient-glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 155, 74, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ===== MAGNETIC BUTTON ===== */
+    .magnetic-btn {
+      transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
 </head>
-<body>
+<body class="antialiased">
 
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
 
-    <header id="navbar">
-        <div class="logo">AURA</div>
-        <nav>
-            <ul>
-                <li><a href="#menu">Menu</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#location">Location</a></li>
-            </ul>
-        </nav>
-    </header>
+  <!-- ===== MOBILE NAV MENU ===== -->
+  <div class="mobile-menu fixed inset-0 z-[60] bg-espresso-950/98 flex flex-col items-center justify-center gap-8" id="mobileMenu">
+    <button class="absolute top-6 right-6 text-marble-200 hover:text-gold-400 transition-colors" id="closeMobileMenu" aria-label="Close menu">
+      <span class="iconify" data-icon="lucide:x" data-width="28"></span>
+    </button>
+    <a href="#menu" class="mobile-nav-link text-2xl font-display text-marble-100 hover:text-gold-400 transition-colors" data-cursor>Menu</a>
+    <a href="#about" class="mobile-nav-link text-2xl font-display text-marble-100 hover:text-gold-400 transition-colors" data-cursor>About</a>
+    <a href="#location" class="mobile-nav-link text-2xl font-display text-marble-100 hover:text-gold-400 transition-colors" data-cursor>Location</a>
+    <a href="#reserve" class="mt-4 px-8 py-3 bg-gold-500 text-espresso-950 font-medium rounded-sm text-sm tracking-wider uppercase hover:bg-gold-400 transition-colors" data-cursor>Reserve</a>
+  </div>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1>The Art of <span>Extraction</span></h1>
-            <p>Experience ultra-premium, ethically sourced beans roasted to absolute perfection. Crafted for the true connoisseur.</p>
-            <a href="#menu" class="cta-btn">Explore Our Menu</a>
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" id="mainNav">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group" data-cursor data-magnetic>
+        <div class="w-8 h-8 rounded-sm bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+          <span class="iconify text-espresso-950" data-icon="lucide:coffee" data-width="16"></span>
         </div>
-    </section>
+        <span class="font-display text-lg font-semibold text-marble-100 tracking-wide">MAISON NOIR</span>
+      </a>
 
-    <section class="featured" id="menu">
-        <div class="section-header">
-            <h2>Curated Signatures</h2>
-            <p style="color: var(--text-muted)">Our most celebrated pours.</p>
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-10">
+        <a href="#menu" class="text-sm text-marble-300 hover:text-gold-400 transition-colors duration-300 tracking-wide" data-cursor data-magnetic>Menu</a>
+        <a href="#about" class="text-sm text-marble-300 hover:text-gold-400 transition-colors duration-300 tracking-wide" data-cursor data-magnetic>About</a>
+        <a href="#location" class="text-sm text-marble-300 hover:text-gold-400 transition-colors duration-300 tracking-wide" data-cursor data-magnetic>Location</a>
+        <a href="#reserve" class="ml-2 px-6 py-2 text-sm font-medium tracking-wider uppercase border border-gold-500/30 text-gold-400 hover:bg-gold-500 hover:text-espresso-950 rounded-sm transition-all duration-300" data-cursor data-magnetic>Reserve</a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button class="md:hidden text-marble-200 hover:text-gold-400 transition-colors" id="openMobileMenu" aria-label="Open menu" data-cursor>
+        <span class="iconify" data-icon="lucide:menu" data-width="24"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden" id="hero">
+    <!-- Background Image -->
+    <div class="absolute inset-0">
+      <img
+        src="https://picsum.photos/seed/espresso-pour-noir/1920/1080.jpg"
+        alt="Cinematic espresso pour"
+        class="w-full h-full object-cover animate-fade-in"
+        style="animation-duration: 1.5s;"
+      >
+      <div class="hero-overlay absolute inset-0"></div>
+      <div class="hero-vignette absolute inset-0"></div>
+    </div>
+
+    <!-- Ambient Glow -->
+    <div class="ambient-glow top-1/4 -left-48 opacity-50"></div>
+    <div class="ambient-glow bottom-1/4 -right-48 opacity-30"></div>
+
+    <!-- Steam Particles -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+      <div class="steam" style="left: -20px; animation-delay: 0s;"></div>
+      <div class="steam" style="left: -8px; animation-delay: 0.7s;"></div>
+      <div class="steam" style="left: 4px; animation-delay: 1.4s;"></div>
+      <div class="steam" style="left: 16px; animation-delay: 0.3s;"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+      <div class="animate-fade-in-up">
+        <span class="inline-block text-[10px] font-medium tracking-[0.35em] uppercase text-gold-400/80 mb-6 border border-gold-500/20 px-5 py-2 rounded-sm">Est. 2019 — Artisanal Coffee</span>
+      </div>
+
+      <h1 class="font-display text-5xl md:text-7xl lg:text-[5.5rem] font-semibold text-marble-50 leading-[1.05] tracking-tight animate-fade-in-up delay-200">
+        Where Every Cup<br>
+        <span class="text-shimmer">Tells a Story</span>
+      </h1>
+
+      <p class="mt-8 text-lg md:text-xl text-marble-300/80 font-light leading-relaxed max-w-2xl mx-auto animate-fade-in-up delay-400">
+        Hand-selected single-origin beans, precision-roasted in micro-batches, and brewed with obsessive care. This isn't just coffee — it's ritual.
+      </p>
+
+      <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up delay-600">
+        <a href="#menu" class="magnetic-btn px-10 py-4 bg-gold-500 text-espresso-950 font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/20 transition-all duration-300" data-cursor data-magnetic>
+          Explore Our Menu
+        </a>
+        <a href="#about" class="magnetic-btn px-10 py-4 border border-marble-300/20 text-marble-200 font-medium text-sm tracking-wider uppercase rounded-sm hover:border-gold-500/40 hover:text-gold-400 transition-all duration-300" data-cursor data-magnetic>
+          Our Story
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 scroll-indicator animate-fade-in delay-800">
+      <div class="flex flex-col items-center gap-3">
+        <span class="text-[10px] tracking-[0.3em] uppercase text-marble-400/50">Scroll</span>
+        <div class="w-px h-10 bg-gradient-to-b from-gold-500/40 to-transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED SELECTION ===== -->
+  <section class="relative py-28 lg:py-36 marble-texture" id="menu">
+    <div class="ambient-glow top-0 right-0 opacity-30"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-20 reveal">
+        <span class="inline-block text-[10px] font-medium tracking-[0.35em] uppercase text-gold-500/80 mb-4">Curated Selection</span>
+        <h2 class="font-display text-4xl md:text-5xl font-semibold text-marble-50 tracking-tight">
+          Signature Offerings
+        </h2>
+        <div class="gold-divider max-w-xs mx-auto mt-8"></div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Card 1 -->
+        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="https://picsum.photos/seed/single-origin-espresso/600/450.jpg" alt="Single Origin Espresso" class="product-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Single Origin</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Ethiopian Yirgacheffe</h3>
+                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">Bright citrus notes, floral jasmine undertones, and a honey-sweet finish.</p>
+              </div>
+              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$7</span>
+            </div>
+            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
+              <span class="iconify" data-icon="lucide:map-pin" data-width="12"></span>
+              <span class="text-xs tracking-wide">Sidamo Region, Ethiopia</span>
+            </div>
+          </div>
         </div>
-        
-        <div class="grid">
-            <div class="grid-item">
-                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1000&auto=format&fit=crop" alt="Espresso" class="item-img">
-                <div class="item-content">
-                    <h3>Obsidian Espresso</h3>
-                    <p>Notes of dark cacao, black cherry, and a velvet finish.</p>
-                </div>
+
+        <!-- Card 2 -->
+        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="https://picsum.photos/seed/cold-brew-noir/600/450.jpg" alt="Cold Brew Noir" class="product-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Cold Brew</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Cold Brew Noir</h3>
+                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">24-hour steeped, velvety smooth with dark chocolate and toasted walnut depth.</p>
+              </div>
+              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$8</span>
             </div>
-            <div class="grid-item">
-                <img src="https://images.unsplash.com/photo-1495474472205-51f7596cb628?q=80&w=1000&auto=format&fit=crop" alt="Pour Over" class="item-img">
-                <div class="item-content">
-                    <h3>Golden Pour Over</h3>
-                    <p>Single-origin Ethiopian Yirgacheffe with bright floral aromatics.</p>
-                </div>
+            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
+              <span class="iconify" data-icon="lucide:clock" data-width="12"></span>
+              <span class="text-xs tracking-wide">24-Hour Slow Steep</span>
             </div>
-            <div class="grid-item">
-                <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=1000&auto=format&fit=crop" alt="Pastry" class="item-img">
-                <div class="item-content">
-                    <h3>Artisanal Viennoiserie</h3>
-                    <p>Laminated daily using Normandy butter and organic flour.</p>
-                </div>
-            </div>
+          </div>
         </div>
-    </section>
 
-    <script>
-        /* =========================================
-           CUSTOM CURSOR LOGIC (requestAnimationFrame)
-        ========================================= */
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
+        <!-- Card 3 -->
+        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="https://picsum.photos/seed/matcha-latte-art/600/450.jpg" alt="Ceremonial Matcha" class="product-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Specialty</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Ceremonial Matcha</h3>
+                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">Uji-sourced stone-ground matcha with oat milk foam and vanilla bean.</p>
+              </div>
+              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$9</span>
+            </div>
+            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
+              <span class="iconify" data-icon="lucide:leaf" data-width="12"></span>
+              <span class="text-xs tracking-wide">Uji, Kyoto Prefecture</span>
+            </div>
+          </div>
+        </div>
 
-        // Track mouse position
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
-        
-        // Track outline position for lerping (smooth trailing)
-        let outlineX = mouseX;
-        let outlineY = mouseY;
+        <!-- Card 4 -->
+        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="https://picsum.photos/seed/pourover-artisan/600/450.jpg" alt="Pour Over Reserve" class="product-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Pour Over</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Panama Geisha</h3>
+                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">Peach, bergamot, and tropical mango. A rare, ephemeral experience.</p>
+              </div>
+              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$14</span>
+            </div>
+            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
+              <span class="iconify" data-icon="lucide:gem" data-width="12"></span>
+              <span class="text-xs tracking-wide">Limited Micro-Lot</span>
+            </div>
+          </div>
+        </div>
 
-        // Update target coordinates on mouse move
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            
-            // Instantly snap the inner dot to the cursor position
-            cursorDot.style.left = `${mouseX}px`;
-            cursorDot.style.top = `${mouseY}px`;
+        <!-- Card 5 -->
+        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="https://picsum.photos/seed/affogato-dessert/600/450.jpg" alt="Affogato" class="product-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Dessert</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Noir Affogato</h3>
+                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">Double espresso poured over house-made Madagascar vanilla gelato.</p>
+              </div>
+              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$11</span>
+            </div>
+            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
+              <span class="iconify" data-icon="lucide:ice-cream-cone" data-width="12"></span>
+              <span class="text-xs tracking-wide">House-Made Gelato</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="https://picsum.photos/seed/pastry-croissant/600/450.jpg" alt="Artisan Pastry" class="product-image w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Pastry</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Butter Croissant</h3>
+                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">48-hour laminated French butter dough, baked fresh every morning.</p>
+              </div>
+              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$6</span>
+            </div>
+            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
+              <span class="iconify" data-icon="lucide:sunrise" data-width="12"></span>
+              <span class="text-xs tracking-wide">Baked Daily at 6 AM</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- View Full Menu -->
+      <div class="text-center mt-16 reveal">
+        <a href="#" class="magnetic-btn inline-flex items-center gap-3 px-10 py-4 border border-gold-500/25 text-gold-400 font-medium text-sm tracking-wider uppercase rounded-sm hover:bg-gold-500/10 hover:border-gold-500/40 transition-all duration-300" data-cursor data-magnetic>
+          View Full Menu
+          <span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="relative py-28 lg:py-36 overflow-hidden" id="about">
+    <div class="absolute inset-0 bg-espresso-950"></div>
+    <div class="ambient-glow -left-32 top-1/2 -translate-y-1/2 opacity-40"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+        <!-- Image -->
+        <div class="reveal relative">
+          <div class="relative aspect-[3/4] overflow-hidden rounded-sm">
+            <img src="https://picsum.photos/seed/barista-artisan-portrait/800/1000.jpg" alt="Our Head Barista" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/40 via-transparent to-transparent"></div>
+          </div>
+          <!-- Floating badge -->
+          <div class="absolute -bottom-6 -right-6 md:bottom-8 md:-right-8 bg-espresso-900/90 backdrop-blur-md border border-gold-500/15 p-6 rounded-sm">
+            <div class="text-center">
+              <span class="font-display text-3xl font-bold text-gold-400">6</span>
+              <p class="text-[10px] tracking-[0.2em] uppercase text-marble-400 mt-1">Years of<br>Craft</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="reveal">
+          <span class="inline-block text-[10px] font-medium tracking-[0.35em] uppercase text-gold-500/80 mb-4">Our Philosophy</span>
+          <h2 class="font-display text-4xl md:text-5xl font-semibold text-marble-50 tracking-tight leading-tight">
+            Crafted with<br><span class="text-gold-400">Obsessive Care</span>
+          </h2>
+          <div class="gold-divider max-w-[80px] mt-8 mb-8"></div>
+
+          <p class="text-lg text-marble-300/80 font-light leading-relaxed">
+            Maison Noir was born from a simple conviction: that coffee deserves the same reverence as fine wine. Every bean is traced to its farm, every roast profiled to its origin, and every cup prepared with precision that borders on devotion.
+          </p>
+          <p class="mt-6 text-marble-400/60 font-light leading-relaxed">
+            Our baristas train for over 200 hours before they ever pull a shot for a guest. We believe this rigor isn't pretension — it's respect. Respect for the farmers, the process, and ultimately, your moment of pause.
+          </p>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-gold-500/10">
+            <div>
+              <span class="font-display text-2xl font-bold text-gold-400">12</span>
+              <p class="text-xs text-marble-400/50 mt-1 tracking-wide">Single Origins</p>
+            </div>
+            <div>
+              <span class="font-display text-2xl font-bold text-gold-400">3</span>
+              <p class="text-xs text-marble-400/50 mt-1 tracking-wide">Roast Profiles</p>
+            </div>
+            <div>
+              <span class="font-display text-2xl font-bold text-gold-400">200+</span>
+              <p class="text-xs text-marble-400/50 mt-1 tracking-wide">Training Hours</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIAL ===== -->
+  <section class="relative py-24 lg:py-32 marble-texture">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center reveal">
+      <span class="iconify text-gold-500/30 mx-auto mb-8" data-icon="lucide:quote" data-width="48"></span>
+      <blockquote class="font-display text-2xl md:text-3xl lg:text-4xl font-normal text-marble-100 leading-snug italic">
+        "Maison Noir doesn't serve coffee. They perform it. Each cup is a masterclass in restraint and intensity."
+      </blockquote>
+      <div class="mt-10">
+        <p class="text-sm font-medium text-gold-400 tracking-wide">— James Whitmore</p>
+        <p class="text-xs text-marble-400/50 mt-1">Editor, The Artisan Quarterly</p>
+      </div>
+      <div class="flex justify-center gap-1 mt-8">
+        <span class="iconify text-gold-500" data-icon="lucide:star" data-width="14"></span>
+        <span class="iconify text-gold-500" data-icon="lucide:star" data-width="14"></span>
+        <span class="iconify text-gold-500" data-icon="lucide:star" data-width="14"></span>
+        <span class="iconify text-gold-500" data-icon="lucide:star" data-width="14"></span>
+        <span class="iconify text-gold-500" data-icon="lucide:star" data-width="14"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOCATION SECTION ===== -->
+  <section class="relative py-28 lg:py-36" id="location">
+    <div class="absolute inset-0 bg-espresso-950"></div>
+    <div class="ambient-glow right-0 top-0 opacity-30"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-20 reveal">
+        <span class="inline-block text-[10px] font-medium tracking-[0.35em] uppercase text-gold-500/80 mb-4">Visit Us</span>
+        <h2 class="font-display text-4xl md:text-5xl font-semibold text-marble-50 tracking-tight">
+          Find Your Way
+        </h2>
+        <div class="gold-divider max-w-xs mx-auto mt-8"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        <!-- Map Placeholder -->
+        <div class="reveal relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[400px] rounded-sm overflow-hidden border border-gold-500/10">
+          <img src="https://picsum.photos/seed/cafe-interior-marble/800/600.jpg" alt="Maison Noir Interior" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-espresso-950/30"></div>
+          <!-- Map Pin Overlay -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-gold-500/20 backdrop-blur-sm border border-gold-500/30 flex items-center justify-center animate-pulse">
+              <span class="iconify text-gold-400" data-icon="lucide:map-pin" data-width="20"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="reveal flex flex-col justify-center">
+          <h3 class="font-display text-2xl font-semibold text-marble-100 mb-8">Maison Noir Café</h3>
+
+          <div class="space-y-8">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-sm bg-gold-500/10 border border-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="iconify text-gold-400" data-icon="lucide:map-pin" data-width="16"></span>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-marble-200">Address</p>
+                <p class="text-sm text-marble-400/60 mt-1 font-light">42 Rue de la Torréfaction<br>Le Marais, Paris 75004</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-sm bg-gold-500/10 border border-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="iconify text-gold-400" data-icon="lucide:clock" data-width="16"></span>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-marble-200">Hours</p>
+                <div class="mt-1 text-sm text-marble-400/60 font-light space-y-0.5">
+                  <p>Mon — Fri: 7:00 AM — 8:00 PM</p>
+                  <p>Sat — Sun: 8:00 AM — 9:00 PM</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-sm bg-gold-500/10 border border-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="iconify text-gold-400" data-icon="lucide:phone" data-width="16"></span>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-marble-200">Contact</p>
+                <p class="text-sm text-marble-400/60 mt-1 font-light">+33 1 42 78 00 00<br>hello@maisonnoir.cafe</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reserve Button -->
+          <div class="mt-12" id="reserve">
+            <a href="#" class="magnetic-btn inline-flex items-center gap-3 px-10 py-4 bg-gold-500 text-espresso-950 font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/20 transition-all duration-300" data-cursor data-magnetic id="reserveBtn">
+              <span class="iconify" data-icon="lucide:calendar" data-width="16"></span>
+              Reserve a Table
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="relative py-24 marble-texture">
+    <div class="max-w-2xl mx-auto px-6 lg:px-8 text-center reveal">
+      <span class="iconify text-gold-500/30 mx-auto mb-6" data-icon="lucide:mail" data-width="32"></span>
+      <h3 class="font-display text-2xl md:text-3xl font-semibold text-marble-50">Stay in the Loop</h3>
+      <p class="mt-4 text-marble-400/60 font-light">New roasts, seasonal specials, and exclusive events — delivered to your inbox.</p>
+
+      <form class="mt-10 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" id="newsletterForm">
+        <input
+          type="email"
+          placeholder="your@email.com"
+          required
+          class="flex-1 px-5 py-3.5 bg-espresso-900/80 border border-gold-500/10 rounded-sm text-sm text-marble-200 placeholder-marble-400/30 focus:outline-none focus:border-gold-500/30 focus:ring-1 focus:ring-gold-500/20 transition-all"
+          data-cursor
+          id="emailInput"
+        >
+        <button type="submit" class="magnetic-btn px-8 py-3.5 bg-gold-500 text-espresso-950 font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-gold-400 transition-colors" data-cursor data-magnetic>
+          Subscribe
+        </button>
+      </form>
+      <p class="mt-4 text-xs text-marble-400/30">No spam, ever. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="relative border-t border-gold-500/[0.06]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-8 rounded-sm bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
+              <span class="iconify text-espresso-950" data-icon="lucide:coffee" data-width="16"></span>
+            </div>
+            <span class="font-display text-lg font-semibold text-marble-100 tracking-wide">MAISON NOIR</span>
+          </div>
+          <p class="text-sm text-marble-400/50 font-light leading-relaxed max-w-sm">
+            Artisanal coffee crafted with obsessive care. Every cup is a story — from farm to your hands.
+          </p>
+          <div class="flex items-center gap-4 mt-6">
+            <a href="#" class="w-9 h-9 rounded-sm bg-espresso-900 border border-gold-500/10 flex items-center justify-center text-marble-400 hover:text-gold-400 hover:border-gold-500/30 transition-all" data-cursor data-magnetic>
+              <span class="iconify" data-icon="lucide:instagram" data-width="16"></span>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-sm bg-espresso-900 border border-gold-500/10 flex items-center justify-center text-marble-400 hover:text-gold-400 hover:border-gold-500/30 transition-all" data-cursor data-magnetic>
+              <span class="iconify" data-icon="lucide:twitter" data-width="16"></span>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-sm bg-espresso-900 border border-gold-500/10 flex items-center justify-center text-marble-400 hover:text-gold-400 hover:border-gold-500/30 transition-all" data-cursor data-magnetic>
+              <span class="iconify" data-icon="lucide:facebook" data-width="16"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="text-xs font-medium tracking-[0.2em] uppercase text-gold-500/60 mb-6">Navigate</h4>
+          <ul class="space-y-3">
+            <li><a href="#menu" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Menu</a></li>
+            <li><a href="#about" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>About</a></li>
+            <li><a href="#location" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Location</a></li>
+            <li><a href="#reserve" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Reservations</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-xs font-medium tracking-[0.2em] uppercase text-gold-500/60 mb-6">Legal</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Privacy Policy</a></li>
+            <li><a href="#" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Terms of Service</a></li>
+            <li><a href="#" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Cookie Settings</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gold-divider mt-12 mb-8"></div>
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-marble-400/30">© 2025 Maison Noir. All rights reserved.</p>
+        <p class="text-xs text-marble-400/20">Crafted with intention.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div class="fixed bottom-6 right-6 z-[70] toast bg-espresso-900/95 backdrop-blur-md border border-gold-500/20 px-6 py-4 rounded-sm shadow-2xl max-w-sm" id="toast">
+    <div class="flex items-start gap-3">
+      <span class="iconify text-gold-400 flex-shrink-0 mt-0.5" data-icon="lucide:check-circle" data-width="18"></span>
+      <div>
+        <p class="text-sm font-medium text-marble-100" id="toastTitle">Success</p>
+        <p class="text-xs text-marble-400/60 mt-0.5" id="toastMessage">You've been subscribed to our newsletter.</p>
+      </div>
+      <button class="text-marble-400/40 hover:text-marble-200 ml-2 flex-shrink-0" onclick="hideToast()" data-cursor>
+        <span class="iconify" data-icon="lucide:x" data-width="14"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===========================
+    // CUSTOM INTERACTIVE CURSOR
+    // ===========================
+    (function() {
+      const dot = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+
+      // Only run on devices with fine pointer (mouse)
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+
+      let mouseX = -100, mouseY = -100;
+      let dotX = -100, dotY = -100;
+      let ringX = -100, ringY = -100;
+      let isHovering = false;
+      let isClicking = false;
+
+      // Track mouse position
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      // Click state
+      document.addEventListener('mousedown', () => {
+        isClicking = true;
+        dot.classList.add('clicking');
+        ring.classList.add('clicking');
+      });
+
+      document.addEventListener('mouseup', () => {
+        isClicking = false;
+        dot.classList.remove('clicking');
+        ring.classList.remove('clicking');
+      });
+
+      // Hover detection on interactive elements
+      const interactiveSelectors = 'a, button, [data-cursor], input, textarea, select, [data-magnetic]';
+
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest(interactiveSelectors)) {
+          isHovering = true;
+          dot.classList.add('hovering');
+          ring.classList.add('hovering');
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.closest(interactiveSelectors)) {
+          isHovering = false;
+          dot.classList.remove('hovering');
+          ring.classList.remove('hovering');
+        }
+      });
+
+      // Smooth animation loop with requestAnimationFrame
+      function animateCursor() {
+        // Smooth trailing with lerp
+        const dotEase = 0.15;
+        const ringEase = 0.08;
+
+        dotX += (mouseX - dotX) * dotEase;
+        dotY += (mouseY - dotY) * dotEase;
+        ringX += (mouseX - ringX) * ringEase;
+        ringY += (mouseY - ringY) * ringEase;
+
+        dot.style.left = dotX + 'px';
+        dot.style.top = dotY + 'px';
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+
+        requestAnimationFrame(animateCursor);
+      }
+
+      animateCursor();
+
+      // Hide cursor when leaving window
+      document.addEventListener('mouseleave', () => {
+        dot.style.opacity = '0';
+        ring.style.opacity = '0';
+      });
+
+      document.addEventListener('mouseenter', () => {
+        dot.style.opacity = '1';
+        ring.style.opacity = '1';
+      });
+    })();
+
+    // ===========================
+    // MAGNETIC SNAP EFFECT
+    // ===========================
+    (function() {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+
+      const magnetics = document.querySelectorAll('[data-magnetic]');
+      const strength = 0.3;
+
+      magnetics.forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+
+          el.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
         });
 
-        // Animation loop for the trailing outline
-        const animateCursor = () => {
-            // Lerp (Linear Interpolation) formula for smooth trailing
-            let distX = mouseX - outlineX;
-            let distY = mouseY - outlineY;
-            
-            // Adjust the 0.15 multiplier to change the trailing speed (lower = slower/more delay)
-            outlineX += distX * 0.15;
-            outlineY += distY * 0.15;
-
-            cursorOutline.style.left = `${outlineX}px`;
-            cursorOutline.style.top = `${outlineY}px`;
-
-            requestAnimationFrame(animateCursor);
-        };
-        
-        // Initialize animation
-        animateCursor();
-
-        /* =========================================
-           CURSOR HOVER STATES
-        ========================================= */
-        const interactables = document.querySelectorAll('a, button, .cta-btn');
-
-        interactables.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursorOutline.classList.add('hovered');
-            });
-            
-            el.addEventListener('mouseleave', () => {
-                cursorOutline.classList.remove('hovered');
-            });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'translate(0, 0)';
         });
+      });
+    })();
 
-        /* =========================================
-           STICKY NAVBAR ON SCROLL
-        ========================================= */
-        const navbar = document.getElementById('navbar');
+    // ===========================
+    // STICKY NAV WITH BLUR
+    // ===========================
+    (function() {
+      const nav = document.getElementById('mainNav');
+      let lastScroll = 0;
 
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.scrollY;
+
+        if (currentScroll > 50) {
+          nav.classList.add('nav-scrolled');
+        } else {
+          nav.classList.remove('nav-scrolled');
+        }
+
+        lastScroll = currentScroll;
+      }, { passive: true });
+    })();
+
+    // ===========================
+    // MOBILE MENU
+    // ===========================
+    (function() {
+      const openBtn = document.getElementById('openMobileMenu');
+      const closeBtn = document.getElementById('closeMobileMenu');
+      const menu = document.getElementById('mobileMenu');
+      const links = menu.querySelectorAll('.mobile-nav-link, a[href="#reserve"]');
+
+      openBtn.addEventListener('click', () => {
+        menu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+
+      closeBtn.addEventListener('click', () => {
+        menu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.remove('open');
+          document.body.style.overflow = '';
         });
-    </script>
+      });
+    })();
+
+    // ===========================
+    // SCROLL REVEAL ANIMATIONS
+    // ===========================
+    (function() {
+      const reveals = document.querySelectorAll('.reveal');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            // Stagger the animation slightly
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, index * 80);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      reveals.forEach(el => observer.observe(el));
+    })();
+
+    // ===========================
+    // SMOOTH SCROLL FOR ANCHOR LINKS
+    // ===========================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // ===========================
+    // NEWSLETTER FORM
+    // ===========================
+    (function() {
+      const form = document.getElementById('newsletterForm');
+      const emailInput = document.getElementById('emailInput');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+
+        if (email) {
+          showToast('Welcome to Maison Noir', `We'll be sending updates to ${email}`);
+          emailInput.value = '';
+        }
+      });
+    })();
+
+    // ===========================
+    // RESERVE BUTTON
+    // ===========================
+    document.getElementById('reserveBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('Reservation Request', 'Our team will contact you shortly to confirm.');
+    });
+
+    // ===========================
+    // TOAST NOTIFICATION
+    // ===========================
+    let toastTimeout;
+
+    function showToast(title, message) {
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastMessage = document.getElementById('toastMessage');
+
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 5000);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('show');
+    }
+  </script>
+
 </body>
 </html>
