@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Artisanal Coffee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           CSS VARIABLES & RESET
+        ========================================= */
+        :root {
+            --espresso-dark: #120A07;
+            --espresso-light: #2A1C15;
+            --gold-ambient: #D4AF37;
+            --text-light: #F8F5F0;
+            --text-muted: #A89F98;
+            --transition-smooth: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* Hide default cursor globally */
+            cursor: none !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--espresso-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        /* =========================================
+           CUSTOM CURSOR
+        ========================================= */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--gold-ambient);
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: width 0.3s ease-out, height 0.3s ease-out, background-color 0.3s ease-out, border-color 0.3s ease-out;
+            will-change: transform;
+        }
+
+        /* Hover State for Links & Buttons */
+        .cursor-outline.hovered {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(212, 175, 55, 0.1);
+            border-color: transparent;
+            backdrop-filter: invert(20%) sepia(30%);
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background-color 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(18, 10, 7, 0.85);
+            padding: 1rem 5%;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--gold-ambient);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color var(--transition-smooth);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: var(--gold-ambient);
+            transition: width var(--transition-smooth);
+        }
+
+        nav a:hover { color: var(--gold-ambient); }
+        nav a:hover::after { width: 100%; }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(18, 10, 7, 0.4), rgba(18, 10, 7, 0.9)), 
+                        url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2574&auto=format&fit=crop') center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--gold-ambient);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid var(--gold-ambient);
+            background: transparent;
+            color: var(--gold-ambient);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn:hover {
+            background: var(--gold-ambient);
+            color: var(--espresso-dark);
+        }
+
+        /* =========================================
+           FEATURED SECTION
+        ========================================= */
+        .featured {
+            padding: 8rem 5%;
+            background-color: var(--espresso-dark);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .grid-item {
+            background-color: var(--espresso-light);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform var(--transition-smooth);
+        }
+
+        .grid-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .item-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .grid-item:hover .item-img {
+            transform: scale(1.05);
+        }
+
+        .item-content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .item-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--gold-ambient);
+        }
+
+        .item-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* In production, add a hamburger menu here */
+            }
+            
+            .cursor-dot, .cursor-outline {
+                display: none; /* Disable custom cursor on touch devices */
+            }
+
+            * {
+                cursor: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <header id="navbar">
+        <div class="logo">AURA</div>
+        <nav>
+            <ul>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#location">Location</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Art of <span>Extraction</span></h1>
+            <p>Experience ultra-premium, ethically sourced beans roasted to absolute perfection. Crafted for the true connoisseur.</p>
+            <a href="#menu" class="cta-btn">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <section class="featured" id="menu">
+        <div class="section-header">
+            <h2>Curated Signatures</h2>
+            <p style="color: var(--text-muted)">Our most celebrated pours.</p>
+        </div>
+        
+        <div class="grid">
+            <div class="grid-item">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1000&auto=format&fit=crop" alt="Espresso" class="item-img">
+                <div class="item-content">
+                    <h3>Obsidian Espresso</h3>
+                    <p>Notes of dark cacao, black cherry, and a velvet finish.</p>
+                </div>
+            </div>
+            <div class="grid-item">
+                <img src="https://images.unsplash.com/photo-1495474472205-51f7596cb628?q=80&w=1000&auto=format&fit=crop" alt="Pour Over" class="item-img">
+                <div class="item-content">
+                    <h3>Golden Pour Over</h3>
+                    <p>Single-origin Ethiopian Yirgacheffe with bright floral aromatics.</p>
+                </div>
+            </div>
+            <div class="grid-item">
+                <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=1000&auto=format&fit=crop" alt="Pastry" class="item-img">
+                <div class="item-content">
+                    <h3>Artisanal Viennoiserie</h3>
+                    <p>Laminated daily using Normandy butter and organic flour.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* =========================================
+           CUSTOM CURSOR LOGIC (requestAnimationFrame)
+        ========================================= */
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        // Track mouse position
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        
+        // Track outline position for lerping (smooth trailing)
+        let outlineX = mouseX;
+        let outlineY = mouseY;
+
+        // Update target coordinates on mouse move
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Instantly snap the inner dot to the cursor position
+            cursorDot.style.left = `${mouseX}px`;
+            cursorDot.style.top = `${mouseY}px`;
+        });
+
+        // Animation loop for the trailing outline
+        const animateCursor = () => {
+            // Lerp (Linear Interpolation) formula for smooth trailing
+            let distX = mouseX - outlineX;
+            let distY = mouseY - outlineY;
+            
+            // Adjust the 0.15 multiplier to change the trailing speed (lower = slower/more delay)
+            outlineX += distX * 0.15;
+            outlineY += distY * 0.15;
+
+            cursorOutline.style.left = `${outlineX}px`;
+            cursorOutline.style.top = `${outlineY}px`;
+
+            requestAnimationFrame(animateCursor);
+        };
+        
+        // Initialize animation
+        animateCursor();
+
+        /* =========================================
+           CURSOR HOVER STATES
+        ========================================= */
+        const interactables = document.querySelectorAll('a, button, .cta-btn');
+
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.classList.add('hovered');
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.classList.remove('hovered');
+            });
+        });
+
+        /* =========================================
+           STICKY NAVBAR ON SCROLL
+        ========================================= */
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
