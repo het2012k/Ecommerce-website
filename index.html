@@ -1,1132 +1,1251 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MAISON NOIR — Artisanal Café</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            espresso: {
-              50: '#fdf8f0',
-              100: '#f5ead6',
-              200: '#e8d3ad',
-              300: '#d4a574',
-              400: '#c8956a',
-              500: '#b07d4f',
-              600: '#8b5e34',
-              700: '#6b4728',
-              800: '#3d2b1f',
-              900: '#1a0f0a',
-              950: '#0d0705',
-            },
-            gold: {
-              50: '#fefce8',
-              100: '#fef9c3',
-              200: '#fef08a',
-              300: '#fde047',
-              400: '#d4a24e',
-              500: '#c89b4a',
-              600: '#b8860b',
-              700: '#92690a',
-              800: '#6d4f08',
-              900: '#493606',
-            },
-            marble: {
-              50: '#faf9f7',
-              100: '#f5f3ef',
-              200: '#e8e4dc',
-              300: '#d4cec2',
-              400: '#b8b0a0',
-            },
-          },
-          fontFamily: {
-            display: ['Playfair Display', 'serif'],
-            body: ['Inter', 'sans-serif'],
-          },
-        },
-      },
-    }
-  </script>
-  <style>
-    /* ===== CUSTOM CURSOR ===== */
-    * {
-      cursor: none !important;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Aura Food — Premium culinary experiences crafted for food lovers. Farm-fresh ingredients, chef-curated menus, delivered to your table." />
+<title>Aura Food — Taste the Extraordinary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  /* ============== RESET & BASE ============== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0a0a;
+    color: #f5f3ee;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid #d4a574; outline-offset: 4px; border-radius: 4px; }
 
-    @media (pointer: coarse) {
-      * { cursor: auto !important; }
-      .cursor-dot, .cursor-ring { display: none !important; }
-    }
+  /* ============== TYPOGRAPHY ============== */
+  .serif { font-family: 'Playfair Display', Georgia, serif; }
+  .instrument { font-family: 'Instrument Serif', serif; font-style: italic; }
+  .eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #d4a574;
+  }
 
-    .cursor-dot {
-      width: 8px;
-      height: 8px;
-      background: #c89b4a;
-      border-radius: 50%;
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 99999;
-      transform: translate(-50%, -50%);
-      transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1),
-                  height 0.3s cubic-bezier(0.23, 1, 0.32, 1),
-                  background 0.3s ease,
-                  opacity 0.3s ease;
-      mix-blend-mode: normal;
-    }
+  /* ============== LAYOUT ============== */
+  .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+  @media (min-width: 768px) { .container { padding: 0 2.5rem; } }
+  section { position: relative; padding: 6rem 0; }
+  @media (min-width: 1024px) { section { padding: 8rem 0; } }
 
-    .cursor-ring {
-      width: 40px;
-      height: 40px;
-      border: 1.5px solid rgba(200, 155, 74, 0.4);
-      border-radius: 50%;
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 99998;
-      transform: translate(-50%, -50%);
-      transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1),
-                  height 0.4s cubic-bezier(0.23, 1, 0.32, 1),
-                  border-color 0.3s ease,
-                  background 0.3s ease,
-                  opacity 0.3s ease;
-    }
+  /* ============== AMBIENT BACKGROUND ============== */
+  .ambient-bg {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  }
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.35;
+    animation: float 20s ease-in-out infinite;
+  }
+  .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, #d4a574, transparent 70%); top: -10%; left: -10%; }
+  .orb-2 { width: 600px; height: 600px; background: radial-gradient(circle, #8b5a3c, transparent 70%); top: 40%; right: -15%; animation-delay: -7s; }
+  .orb-3 { width: 450px; height: 450px; background: radial-gradient(circle, #a0826d, transparent 70%); bottom: -10%; left: 30%; animation-delay: -14s; }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, -30px) scale(1.1); }
+    66% { transform: translate(-30px, 40px) scale(0.95); }
+  }
+  .grain {
+    position: fixed; inset: 0; z-index: -1; opacity: 0.04; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-    .cursor-dot.hovering {
-      width: 60px;
-      height: 60px;
-      background: rgba(200, 155, 74, 0.12);
-      opacity: 1;
-      mix-blend-mode: difference;
-    }
+  /* ============== NAVBAR ============== */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .navbar.scrolled {
+    background: rgba(10, 10, 10, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0.65rem 0;
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, #d4a574 0%, #8b5a3c 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #0a0a0a; font-weight: 700;
+    box-shadow: 0 4px 20px rgba(212, 165, 116, 0.3);
+  }
+  .nav-links { display: none; gap: 2.25rem; list-style: none; }
+  @media (min-width: 1024px) { .nav-links { display: flex; } }
+  .nav-links a { font-size: 0.9rem; color: #b5b0a4; transition: color 0.2s; position: relative; }
+  .nav-links a:hover { color: #f5f3ee; }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: #d4a574;
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta { display: flex; align-items: center; gap: 0.75rem; }
+  .nav-cta .btn-secondary { display: none; }
+  @media (min-width: 640px) { .nav-cta .btn-secondary { display: inline-flex; } }
+  .menu-toggle { display: flex; flex-direction: column; gap: 4px; padding: 0.5rem; }
+  @media (min-width: 1024px) { .menu-toggle { display: none; } }
+  .menu-toggle span { display: block; width: 22px; height: 1.5px; background: #f5f3ee; transition: 0.3s; }
 
-    .cursor-ring.hovering {
-      width: 80px;
-      height: 80px;
-      border-color: rgba(200, 155, 74, 0.15);
-      background: rgba(200, 155, 74, 0.05);
-    }
+  /* Mobile menu */
+  .mobile-menu {
+    position: fixed; inset: 0; background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(20px); z-index: 99; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: auto; }
+  .mobile-menu ul { list-style: none; text-align: center; }
+  .mobile-menu li { margin: 1.5rem 0; }
+  .mobile-menu a { font-size: 1.75rem; font-family: 'Playfair Display', serif; }
 
-    .cursor-dot.clicking {
-      width: 4px;
-      height: 4px;
-    }
+  /* ============== BUTTONS ============== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.85rem 1.75rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #d4a574 0%, #b8895a 100%);
+    color: #0a0a0a; box-shadow: 0 4px 24px rgba(212, 165, 116, 0.25);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px); box-shadow: 0 8px 32px rgba(212, 165, 116, 0.4);
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s;
+  }
+  .btn-primary:hover::after { left: 100%; }
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    color: #f5f3ee; border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
+  .btn-large { padding: 1.05rem 2.25rem; font-size: 0.95rem; }
+  .btn-arrow { display: inline-block; transition: transform 0.3s; }
+  .btn:hover .btn-arrow { transform: translateX(4px); }
 
-    .cursor-ring.clicking {
-      width: 30px;
-      height: 30px;
-    }
+  /* ============== REVEAL ANIMATIONS ============== */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
 
-    /* ===== BASE STYLES ===== */
-    ::selection {
-      background: rgba(200, 155, 74, 0.3);
-      color: #fdf8f0;
-    }
+  /* ============== HERO ============== */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 7rem; padding-bottom: 4rem; position: relative; }
+  .hero-grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem;
+    background: rgba(212, 165, 116, 0.08); border: 1px solid rgba(212, 165, 116, 0.2);
+    border-radius: 999px; font-size: 0.78rem; color: #d4a574; margin-bottom: 1.5rem;
+  }
+  .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: #d4a574; position: relative; }
+  .pulse-dot::before {
+    content: ''; position: absolute; inset: -4px; border-radius: 50%; background: #d4a574;
+    animation: pulse 2s ease-out infinite; opacity: 0.4;
+  }
+  @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.6; } 100% { transform: scale(2); opacity: 0; } }
+  .hero h1 {
+    font-family: 'Playfair Display', serif; font-weight: 500;
+    font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.05; letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 .accent { font-family: 'Instrument Serif', serif; font-style: italic; color: #d4a574; }
+  .hero p.lead { font-size: 1.1rem; color: #b5b0a4; max-width: 520px; margin-bottom: 2.5rem; line-height: 1.7; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 3rem; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 460px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: #f5f3ee; font-weight: 500; }
+  .stat-label { font-size: 0.78rem; color: #8a857a; margin-top: 0.2rem; }
+  .stat-divider { width: 1px; background: rgba(255,255,255,0.08); }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
+  .hero-visual { position: relative; aspect-ratio: 4/5; }
+  .hero-img-wrap {
+    position: absolute; inset: 0; border-radius: 24px; overflow: hidden;
+    background: linear-gradient(135deg, #1a1612, #0a0a0a);
+  }
+  .hero-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    animation: gentleZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes gentleZoom { 0% { transform: scale(1); } 100% { transform: scale(1.08); } }
+  .hero-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(10,10,10,0.6) 100%);
+  }
+  .floating-card {
+    position: absolute; padding: 0.9rem 1.1rem; border-radius: 16px;
+    background: rgba(20, 18, 16, 0.7); backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: floatCard 6s ease-in-out infinite;
+  }
+  .floating-card-1 { top: 8%; left: -8%; display: flex; align-items: center; gap: 0.65rem; }
+  .floating-card-2 { bottom: 12%; right: -6%; animation-delay: -3s; }
+  @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .card-emoji { font-size: 1.4rem; }
+  .card-text { font-size: 0.78rem; }
+  .card-text strong { display: block; color: #f5f3ee; font-weight: 500; }
+  .card-text span { color: #8a857a; font-size: 0.7rem; }
+  .stars { color: #d4a574; font-size: 0.7rem; margin-top: 2px; }
 
-    ::-webkit-scrollbar-track {
-      background: #0d0705;
-    }
+  /* ============== SOCIAL PROOF / LOGOS ============== */
+  .social-proof { padding: 4rem 0; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .social-proof-label { text-align: center; font-size: 0.78rem; color: #8a857a; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2rem; }
+  .logo-row {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3rem;
+    opacity: 0.6;
+  }
+  .logo-item {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #b5b0a4;
+    letter-spacing: 0.02em; font-weight: 500;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .logo-item:hover { opacity: 1; color: #f5f3ee; }
 
-    ::-webkit-scrollbar-thumb {
-      background: #3d2b1f;
-      border-radius: 3px;
-    }
+  /* ============== SECTION HEADER ============== */
+  .section-header { text-align: center; max-width: 720px; margin: 0 auto 4rem; }
+  .section-header.left { text-align: left; margin-left: 0; }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif; font-weight: 500;
+    font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em;
+    margin: 1rem 0 1.25rem;
+  }
+  .section-header h2 .accent { font-family: 'Instrument Serif', serif; font-style: italic; color: #d4a574; }
+  .section-header p { color: #b5b0a4; font-size: 1.05rem; line-height: 1.7; }
 
-    ::-webkit-scrollbar-thumb:hover {
-      background: #6b4728;
-    }
+  /* ============== FEATURES ============== */
+  .features-grid {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .features-grid { grid-template-columns: repeat(3, 1fr); } }
+  .feature-card {
+    padding: 2.5rem 2rem; border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: 20px; padding: 1px;
+    background: linear-gradient(135deg, transparent, rgba(212, 165, 116, 0.3), transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .feature-card:hover { transform: translateY(-6px); border-color: rgba(212, 165, 116, 0.15); }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.15), rgba(212, 165, 116, 0.05));
+    border: 1px solid rgba(212, 165, 116, 0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem; font-size: 1.5rem;
+  }
+  .feature-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 500; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
+  .feature-card p { color: #b5b0a4; font-size: 0.95rem; line-height: 1.65; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+  /* ============== PRODUCT SHOWCASE ============== */
+  .showcase { background: linear-gradient(180deg, transparent, rgba(212, 165, 116, 0.02), transparent); }
+  .showcase-grid {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) { .showcase-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .showcase-grid { grid-template-columns: repeat(4, 1fr); } }
+  .product-card {
+    border-radius: 20px; overflow: hidden;
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.4s; position: relative;
+  }
+  .product-card:hover { transform: translateY(-8px); border-color: rgba(212, 165, 116, 0.2); }
+  .product-image { aspect-ratio: 1/1; overflow: hidden; position: relative; }
+  .product-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .product-card:hover .product-image img { transform: scale(1.08); }
+  .product-tag {
+    position: absolute; top: 1rem; left: 1rem; padding: 0.3rem 0.7rem; border-radius: 999px;
+    background: rgba(10, 10, 10, 0.7); backdrop-filter: blur(10px);
+    font-size: 0.7rem; color: #d4a574; letter-spacing: 0.05em;
+  }
+  .product-info { padding: 1.5rem; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .product-desc { color: #8a857a; font-size: 0.85rem; margin-bottom: 1rem; }
+  .product-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: #d4a574; }
+  .product-add {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(212, 165, 116, 0.1); border: 1px solid rgba(212, 165, 116, 0.3);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s; color: #d4a574;
+  }
+  .product-add:hover { background: #d4a574; color: #0a0a0a; transform: rotate(90deg); }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #0d0705;
-      color: #e8e4dc;
-      overflow-x: hidden;
-    }
+  /* ============== BENEFITS (Split) ============== */
+  .benefits-grid { display: grid; gap: 4rem; align-items: center; }
+  @media (min-width: 1024px) { .benefits-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  .benefits-list { list-style: none; margin-top: 2rem; }
+  .benefits-list li { display: flex; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .benefits-list li:last-child { border-bottom: none; }
+  .check-mark {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(212, 165, 116, 0.1); border: 1px solid rgba(212, 165, 116, 0.3);
+    display: flex; align-items: center; justify-content: center; color: #d4a574;
+  }
+  .benefits-list strong { display: block; font-weight: 500; margin-bottom: 0.25rem; }
+  .benefits-list span { color: #8a857a; font-size: 0.9rem; }
+  .benefits-visual { position: relative; aspect-ratio: 1/1; border-radius: 24px; overflow: hidden; }
+  .benefits-visual img { width: 100%; height: 100%; object-fit: cover; }
+  .benefits-visual::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), transparent);
+  }
+  .benefits-badge {
+    position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+    padding: 1.25rem 1.5rem; border-radius: 16px;
+    background: rgba(10, 10, 10, 0.75); backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .benefits-badge .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #d4a574; }
+  .benefits-badge p { font-size: 0.85rem; color: #b5b0a4; }
+  .benefits-badge strong { color: #f5f3ee; }
 
-    /* ===== ANIMATIONS ===== */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(40px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+  /* ============== TESTIMONIALS ============== */
+  .testimonials-grid {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) { .testimonials-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .testimonials-grid { grid-template-columns: repeat(3, 1fr); } }
+  .testimonial-card {
+    padding: 2rem; border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s; position: relative;
+  }
+  .testimonial-card:hover { border-color: rgba(212, 165, 116, 0.2); transform: translateY(-4px); }
+  .testimonial-quote {
+    font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.6; margin: 1.25rem 0;
+    color: #e8e4dc;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 0.85rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); }
+  .testimonial-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #d4a574, #8b5a3c);
+    display: flex; align-items: center; justify-content: center;
+    color: #0a0a0a; font-weight: 600; font-size: 0.9rem;
+    font-family: 'Playfair Display', serif;
+  }
+  .testimonial-info strong { display: block; font-weight: 500; font-size: 0.95rem; }
+  .testimonial-info span { color: #8a857a; font-size: 0.8rem; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+  /* ============== PRICING ============== */
+  .pricing-grid {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: 1fr;
+    max-width: 1100px; margin: 0 auto;
+  }
+  @media (min-width: 1024px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); } }
+  .pricing-card {
+    padding: 2.5rem 2rem; border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.4s; position: relative;
+    display: flex; flex-direction: column;
+  }
+  .pricing-card.featured {
+    background: linear-gradient(180deg, rgba(212, 165, 116, 0.08), rgba(212, 165, 116, 0.02));
+    border-color: rgba(212, 165, 116, 0.25);
+    transform: scale(1.02);
+  }
+  @media (min-width: 1024px) { .pricing-card.featured { transform: scale(1.04); } }
+  .pricing-card:hover { transform: translateY(-6px); }
+  .pricing-card.featured:hover { transform: translateY(-6px) scale(1.04); }
+  .pricing-badge {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    padding: 0.3rem 0.9rem; border-radius: 999px;
+    background: linear-gradient(135deg, #d4a574, #b8895a);
+    color: #0a0a0a; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em;
+  }
+  .pricing-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .pricing-desc { color: #8a857a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .pricing-amount { display: flex; align-items: baseline; gap: 0.25rem; margin-bottom: 0.5rem; }
+  .pricing-amount .price { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 500; }
+  .pricing-amount .period { color: #8a857a; font-size: 0.9rem; }
+  .pricing-features { list-style: none; margin: 2rem 0; flex-grow: 1; }
+  .pricing-features li { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.5rem 0; font-size: 0.9rem; color: #b5b0a4; }
+  .pricing-features svg { flex-shrink: 0; color: #d4a574; margin-top: 2px; }
+  .pricing-card .btn { width: 100%; }
 
-    @keyframes scaleIn {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
-    }
+  /* ============== FAQ ============== */
+  .faq-list { max-width: 800px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s;
+  }
+  .faq-question {
+    width: 100%; padding: 1.5rem 0; display: flex; align-items: center; justify-content: space-between;
+    text-align: left; font-size: 1.05rem; font-weight: 500; gap: 1rem;
+  }
+  .faq-question:hover { color: #d4a574; }
+  .faq-icon {
+    flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(212, 165, 116, 0.1); border: 1px solid rgba(212, 165, 116, 0.2);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s; color: #d4a574;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-answer {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    color: #b5b0a4; line-height: 1.7;
+  }
+  .faq-item.open .faq-answer { max-height: 300px; }
+  .faq-answer-inner { padding-bottom: 1.5rem; }
 
-    @keyframes shimmer {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
+  /* ============== CTA ============== */
+  .cta-section {
+    padding: 5rem 0;
+  }
+  .cta-card {
+    position: relative; padding: 4rem 2rem; border-radius: 32px; overflow: hidden;
+    background: linear-gradient(135deg, #1a1410 0%, #0a0a0a 100%);
+    border: 1px solid rgba(212, 165, 116, 0.2);
+    text-align: center;
+  }
+  .cta-card::before {
+    content: ''; position: absolute; inset: 0; opacity: 0.5;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(212, 165, 116, 0.15), transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(139, 90, 60, 0.15), transparent 50%);
+  }
+  .cta-card > * { position: relative; }
+  .cta-card h2 {
+    font-family: 'Playfair Display', serif; font-weight: 500;
+    font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; margin-bottom: 1.25rem;
+  }
+  .cta-card h2 .accent { font-family: 'Instrument Serif', serif; font-style: italic; color: #d4a574; }
+  .cta-card p { color: #b5b0a4; max-width: 540px; margin: 0 auto 2.5rem; font-size: 1.05rem; }
+  .cta-form { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 480px; margin: 0 auto; justify-content: center; }
+  .cta-input {
+    flex: 1; min-width: 220px; padding: 1rem 1.25rem; border-radius: 999px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: #f5f3ee; font-size: 0.95rem; font-family: inherit;
+  }
+  .cta-input::placeholder { color: #8a857a; }
+  .cta-input:focus { outline: none; border-color: rgba(212, 165, 116, 0.4); }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
+  /* ============== FOOTER ============== */
+  footer { padding: 5rem 0 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-grid {
+    display: grid; gap: 3rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+  .footer-brand p { color: #8a857a; font-size: 0.9rem; max-width: 320px; margin: 1rem 0 1.5rem; line-height: 1.7; }
+  .footer-social { display: flex; gap: 0.5rem; }
+  .footer-social a {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s; color: #b5b0a4;
+  }
+  .footer-social a:hover { background: rgba(212, 165, 116, 0.1); border-color: rgba(212, 165, 116, 0.3); color: #d4a574; transform: translateY(-2px); }
+  .footer-col h4 { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #f5f3ee; margin-bottom: 1.25rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.7rem; }
+  .footer-col a { color: #8a857a; font-size: 0.9rem; transition: color 0.2s; }
+  .footer-col a:hover { color: #d4a574; }
+  .footer-bottom {
+    margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; flex-direction: column; gap: 1rem; align-items: center; justify-content: space-between;
+    color: #8a857a; font-size: 0.85rem;
+  }
+  @media (min-width: 768px) { .footer-bottom { flex-direction: row; } }
 
-    @keyframes steamRise {
-      0% { opacity: 0; transform: translateY(0) scaleX(1); }
-      50% { opacity: 0.6; transform: translateY(-20px) scaleX(1.2); }
-      100% { opacity: 0; transform: translateY(-40px) scaleX(0.8); }
-    }
+  /* ============== MARQUEE ============== */
+  .marquee {
+    overflow: hidden; padding: 1.5rem 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee-track {
+    display: flex; gap: 4rem; width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: 'Playfair Display', serif; font-size: 2rem; color: #b5b0a4;
+    white-space: nowrap; display: flex; align-items: center; gap: 1.5rem;
+  }
+  .marquee-item .dot { width: 6px; height: 6px; background: #d4a574; border-radius: 50%; }
+  .marquee-item .accent { color: #d4a574; font-family: 'Instrument Serif', serif; font-style: italic; }
 
-    .animate-fade-in-up {
-      opacity: 0;
-      animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+  /* ============== UTILS ============== */
+  .text-center { text-align: center; }
+  .mt-1 { margin-top: 0.5rem; }
+  .mt-2 { margin-top: 1rem; }
+  .mt-3 { margin-top: 1.5rem; }
+  .mt-4 { margin-top: 2rem; }
 
-    .animate-fade-in {
-      opacity: 0;
-      animation: fadeIn 1s ease forwards;
-    }
-
-    .animate-scale-in {
-      opacity: 0;
-      animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .delay-100 { animation-delay: 0.1s; }
-    .delay-200 { animation-delay: 0.2s; }
-    .delay-300 { animation-delay: 0.3s; }
-    .delay-400 { animation-delay: 0.4s; }
-    .delay-500 { animation-delay: 0.5s; }
-    .delay-600 { animation-delay: 0.6s; }
-    .delay-700 { animation-delay: 0.7s; }
-    .delay-800 { animation-delay: 0.8s; }
-
-    /* ===== HERO ===== */
-    .hero-overlay {
-      background: linear-gradient(
-        180deg,
-        rgba(13, 7, 5, 0.3) 0%,
-        rgba(13, 7, 5, 0.5) 40%,
-        rgba(13, 7, 5, 0.85) 80%,
-        rgba(13, 7, 5, 1) 100%
-      );
-    }
-
-    .hero-vignette {
-      box-shadow: inset 0 0 200px rgba(13, 7, 5, 0.8);
-    }
-
-    /* ===== NAV ===== */
-    .nav-scrolled {
-      background: rgba(13, 7, 5, 0.85) !important;
-      backdrop-filter: blur(20px) !important;
-      -webkit-backdrop-filter: blur(20px) !important;
-      border-bottom: 1px solid rgba(200, 155, 74, 0.08) !important;
-    }
-
-    /* ===== SHIMMER TEXT ===== */
-    .text-shimmer {
-      background: linear-gradient(
-        90deg,
-        #c89b4a 0%,
-        #fde047 25%,
-        #c89b4a 50%,
-        #fde047 75%,
-        #c89b4a 100%
-      );
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 4s linear infinite;
-    }
-
-    /* ===== MARBLE TEXTURE ===== */
-    .marble-texture {
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c89b4a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* ===== PRODUCT CARD ===== */
-    .product-card {
-      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
-                  box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .product-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 60px -15px rgba(200, 155, 74, 0.15);
-    }
-
-    .product-card:hover .product-image {
-      transform: scale(1.05);
-    }
-
-    .product-image {
-      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    /* ===== DIVIDER ===== */
-    .gold-divider {
-      height: 1px;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(200, 155, 74, 0.3) 50%,
-        transparent 100%
-      );
-    }
-
-    /* ===== STEAM ===== */
-    .steam {
-      position: absolute;
-      width: 2px;
-      height: 20px;
-      background: rgba(200, 155, 74, 0.15);
-      border-radius: 50%;
-      filter: blur(3px);
-      animation: steamRise 2s ease-out infinite;
-    }
-
-    /* ===== SCROLL INDICATOR ===== */
-    .scroll-indicator {
-      animation: float 2s ease-in-out infinite;
-    }
-
-    /* ===== SECTION REVEAL ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ===== MOBILE NAV ===== */
-    .mobile-menu {
-      transform: translateX(100%);
-      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .mobile-menu.open {
-      transform: translateX(0);
-    }
-
-    /* ===== AMBIENT GLOW ===== */
-    .ambient-glow {
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(200, 155, 74, 0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    /* ===== MAGNETIC BUTTON ===== */
-    .magnetic-btn {
-      transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    /* ===== TOAST ===== */
-    .toast {
-      transform: translateY(20px);
-      opacity: 0;
-      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  </style>
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
 </head>
-<body class="antialiased">
+<body>
 
-  <!-- ===== CUSTOM CURSOR ===== -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+<!-- Ambient Background -->
+<div class="ambient-bg" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
 
-  <!-- ===== MOBILE NAV MENU ===== -->
-  <div class="mobile-menu fixed inset-0 z-[60] bg-espresso-950/98 flex flex-col items-center justify-center gap-8" id="mobileMenu">
-    <button class="absolute top-6 right-6 text-marble-200 hover:text-gold-400 transition-colors" id="closeMobileMenu" aria-label="Close menu">
-      <span class="iconify" data-icon="lucide:x" data-width="28"></span>
-    </button>
-    <a href="#menu" class="mobile-nav-link text-2xl font-display text-marble-100 hover:text-gold-400 transition-colors" data-cursor>Menu</a>
-    <a href="#about" class="mobile-nav-link text-2xl font-display text-marble-100 hover:text-gold-400 transition-colors" data-cursor>About</a>
-    <a href="#location" class="mobile-nav-link text-2xl font-display text-marble-100 hover:text-gold-400 transition-colors" data-cursor>Location</a>
-    <a href="#reserve" class="mt-4 px-8 py-3 bg-gold-500 text-espresso-950 font-medium rounded-sm text-sm tracking-wider uppercase hover:bg-gold-400 transition-colors" data-cursor>Reserve</a>
-  </div>
-
-  <!-- ===== NAVIGATION ===== -->
-  <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" id="mainNav">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-3 group" data-cursor data-magnetic>
-        <div class="w-8 h-8 rounded-sm bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-          <span class="iconify text-espresso-950" data-icon="lucide:coffee" data-width="16"></span>
-        </div>
-        <span class="font-display text-lg font-semibold text-marble-100 tracking-wide">MAISON NOIR</span>
-      </a>
-
-      <!-- Desktop Links -->
-      <div class="hidden md:flex items-center gap-10">
-        <a href="#menu" class="text-sm text-marble-300 hover:text-gold-400 transition-colors duration-300 tracking-wide" data-cursor data-magnetic>Menu</a>
-        <a href="#about" class="text-sm text-marble-300 hover:text-gold-400 transition-colors duration-300 tracking-wide" data-cursor data-magnetic>About</a>
-        <a href="#location" class="text-sm text-marble-300 hover:text-gold-400 transition-colors duration-300 tracking-wide" data-cursor data-magnetic>Location</a>
-        <a href="#reserve" class="ml-2 px-6 py-2 text-sm font-medium tracking-wider uppercase border border-gold-500/30 text-gold-400 hover:bg-gold-500 hover:text-espresso-950 rounded-sm transition-all duration-300" data-cursor data-magnetic>Reserve</a>
-      </div>
-
-      <!-- Mobile Hamburger -->
-      <button class="md:hidden text-marble-200 hover:text-gold-400 transition-colors" id="openMobileMenu" aria-label="Open menu" data-cursor>
-        <span class="iconify" data-icon="lucide:menu" data-width="24"></span>
+<!-- Navbar -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">A</span>
+      <span>Aura Food</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#benefits">Why Us</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#cta" class="btn btn-secondary">Sign in</a>
+      <a href="#cta" class="btn btn-primary">Order Now <span class="btn-arrow">→</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
-  </nav>
+  </div>
+</nav>
 
-  <!-- ===== HERO SECTION ===== -->
-  <section class="relative min-h-screen flex items-center justify-center overflow-hidden" id="hero">
-    <!-- Background Image -->
-    <div class="absolute inset-0">
-      <img
-        src="https://picsum.photos/seed/espresso-pour-noir/1920/1080.jpg"
-        alt="Cinematic espresso pour"
-        class="w-full h-full object-cover animate-fade-in"
-        style="animation-duration: 1.5s;"
-      >
-      <div class="hero-overlay absolute inset-0"></div>
-      <div class="hero-vignette absolute inset-0"></div>
-    </div>
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <ul>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#benefits">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</div>
 
-    <!-- Ambient Glow -->
-    <div class="ambient-glow top-1/4 -left-48 opacity-50"></div>
-    <div class="ambient-glow bottom-1/4 -right-48 opacity-30"></div>
-
-    <!-- Steam Particles -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-      <div class="steam" style="left: -20px; animation-delay: 0s;"></div>
-      <div class="steam" style="left: -8px; animation-delay: 0.7s;"></div>
-      <div class="steam" style="left: 4px; animation-delay: 1.4s;"></div>
-      <div class="steam" style="left: 16px; animation-delay: 0.3s;"></div>
-    </div>
-
-    <!-- Content -->
-    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
-      <div class="animate-fade-in-up">
-        <span class="inline-block text-[10px] font-medium tracking-[0.35em] uppercase text-gold-400/80 mb-6 border border-gold-500/20 px-5 py-2 rounded-sm">Est. 2019 — Artisanal Coffee</span>
-      </div>
-
-      <h1 class="font-display text-5xl md:text-7xl lg:text-[5.5rem] font-semibold text-marble-50 leading-[1.05] tracking-tight animate-fade-in-up delay-200">
-        Where Every Cup<br>
-        <span class="text-shimmer">Tells a Story</span>
-      </h1>
-
-      <p class="mt-8 text-lg md:text-xl text-marble-300/80 font-light leading-relaxed max-w-2xl mx-auto animate-fade-in-up delay-400">
-        Hand-selected single-origin beans, precision-roasted in micro-batches, and brewed with obsessive care. This isn't just coffee — it's ritual.
-      </p>
-
-      <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up delay-600">
-        <a href="#menu" class="magnetic-btn px-10 py-4 bg-gold-500 text-espresso-950 font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/20 transition-all duration-300" data-cursor data-magnetic>
-          Explore Our Menu
-        </a>
-        <a href="#about" class="magnetic-btn px-10 py-4 border border-marble-300/20 text-marble-200 font-medium text-sm tracking-wider uppercase rounded-sm hover:border-gold-500/40 hover:text-gold-400 transition-all duration-300" data-cursor data-magnetic>
-          Our Story
-        </a>
-      </div>
-    </div>
-
-    <!-- Scroll Indicator -->
-    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 scroll-indicator animate-fade-in delay-800">
-      <div class="flex flex-col items-center gap-3">
-        <span class="text-[10px] tracking-[0.3em] uppercase text-marble-400/50">Scroll</span>
-        <div class="w-px h-10 bg-gradient-to-b from-gold-500/40 to-transparent"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FEATURED SELECTION ===== -->
-  <section class="relative py-28 lg:py-36 marble-texture" id="menu">
-    <div class="ambient-glow top-0 right-0 opacity-30"></div>
-
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <!-- Section Header -->
-      <div class="text-center mb-20 reveal">
-        <span class="inline-block text-[10px] font-medium tracking-[0.35em] uppercase text-gold-500/80 mb-4">Curated Selection</span>
-        <h2 class="font-display text-4xl md:text-5xl font-semibold text-marble-50 tracking-tight">
-          Signature Offerings
-        </h2>
-        <div class="gold-divider max-w-xs mx-auto mt-8"></div>
-      </div>
-
-      <!-- Products Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-
-        <!-- Card 1 -->
-        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
-          <div class="relative aspect-[4/3] overflow-hidden">
-            <img src="https://picsum.photos/seed/single-origin-espresso/600/450.jpg" alt="Single Origin Espresso" class="product-image w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
-            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Single Origin</span>
-          </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Ethiopian Yirgacheffe</h3>
-                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">Bright citrus notes, floral jasmine undertones, and a honey-sweet finish.</p>
-              </div>
-              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$7</span>
-            </div>
-            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
-              <span class="iconify" data-icon="lucide:map-pin" data-width="12"></span>
-              <span class="text-xs tracking-wide">Sidamo Region, Ethiopia</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
-          <div class="relative aspect-[4/3] overflow-hidden">
-            <img src="https://picsum.photos/seed/cold-brew-noir/600/450.jpg" alt="Cold Brew Noir" class="product-image w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
-            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Cold Brew</span>
-          </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Cold Brew Noir</h3>
-                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">24-hour steeped, velvety smooth with dark chocolate and toasted walnut depth.</p>
-              </div>
-              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$8</span>
-            </div>
-            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
-              <span class="iconify" data-icon="lucide:clock" data-width="12"></span>
-              <span class="text-xs tracking-wide">24-Hour Slow Steep</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
-          <div class="relative aspect-[4/3] overflow-hidden">
-            <img src="https://picsum.photos/seed/matcha-latte-art/600/450.jpg" alt="Ceremonial Matcha" class="product-image w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
-            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Specialty</span>
-          </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Ceremonial Matcha</h3>
-                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">Uji-sourced stone-ground matcha with oat milk foam and vanilla bean.</p>
-              </div>
-              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$9</span>
-            </div>
-            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
-              <span class="iconify" data-icon="lucide:leaf" data-width="12"></span>
-              <span class="text-xs tracking-wide">Uji, Kyoto Prefecture</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
-          <div class="relative aspect-[4/3] overflow-hidden">
-            <img src="https://picsum.photos/seed/pourover-artisan/600/450.jpg" alt="Pour Over Reserve" class="product-image w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
-            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Pour Over</span>
-          </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Panama Geisha</h3>
-                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">Peach, bergamot, and tropical mango. A rare, ephemeral experience.</p>
-              </div>
-              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$14</span>
-            </div>
-            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
-              <span class="iconify" data-icon="lucide:gem" data-width="12"></span>
-              <span class="text-xs tracking-wide">Limited Micro-Lot</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
-          <div class="relative aspect-[4/3] overflow-hidden">
-            <img src="https://picsum.photos/seed/affogato-dessert/600/450.jpg" alt="Affogato" class="product-image w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
-            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Dessert</span>
-          </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Noir Affogato</h3>
-                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">Double espresso poured over house-made Madagascar vanilla gelato.</p>
-              </div>
-              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$11</span>
-            </div>
-            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
-              <span class="iconify" data-icon="lucide:ice-cream-cone" data-width="12"></span>
-              <span class="text-xs tracking-wide">House-Made Gelato</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="product-card group bg-espresso-900/60 border border-gold-500/[0.06] rounded-sm overflow-hidden reveal" data-cursor>
-          <div class="relative aspect-[4/3] overflow-hidden">
-            <img src="https://picsum.photos/seed/pastry-croissant/600/450.jpg" alt="Artisan Pastry" class="product-image w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
-            <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase font-medium text-gold-400 bg-espresso-950/70 backdrop-blur-sm px-3 py-1 rounded-sm border border-gold-500/20">Pastry</span>
-          </div>
-          <div class="p-6">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <h3 class="font-display text-xl font-semibold text-marble-100 group-hover:text-gold-400 transition-colors duration-300">Butter Croissant</h3>
-                <p class="mt-2 text-sm text-marble-400/70 font-light leading-relaxed">48-hour laminated French butter dough, baked fresh every morning.</p>
-              </div>
-              <span class="text-gold-500 font-display text-lg font-semibold whitespace-nowrap">$6</span>
-            </div>
-            <div class="mt-5 flex items-center gap-2 text-marble-400/50">
-              <span class="iconify" data-icon="lucide:sunrise" data-width="12"></span>
-              <span class="text-xs tracking-wide">Baked Daily at 6 AM</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- View Full Menu -->
-      <div class="text-center mt-16 reveal">
-        <a href="#" class="magnetic-btn inline-flex items-center gap-3 px-10 py-4 border border-gold-500/25 text-gold-400 font-medium text-sm tracking-wider uppercase rounded-sm hover:bg-gold-500/10 hover:border-gold-500/40 transition-all duration-300" data-cursor data-magnetic>
-          View Full Menu
-          <span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ABOUT SECTION ===== -->
-  <section class="relative py-28 lg:py-36 overflow-hidden" id="about">
-    <div class="absolute inset-0 bg-espresso-950"></div>
-    <div class="ambient-glow -left-32 top-1/2 -translate-y-1/2 opacity-40"></div>
-
-    <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-
-        <!-- Image -->
-        <div class="reveal relative">
-          <div class="relative aspect-[3/4] overflow-hidden rounded-sm">
-            <img src="https://picsum.photos/seed/barista-artisan-portrait/800/1000.jpg" alt="Our Head Barista" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/40 via-transparent to-transparent"></div>
-          </div>
-          <!-- Floating badge -->
-          <div class="absolute -bottom-6 -right-6 md:bottom-8 md:-right-8 bg-espresso-900/90 backdrop-blur-md border border-gold-500/15 p-6 rounded-sm">
-            <div class="text-center">
-              <span class="font-display text-3xl font-bold text-gold-400">6</span>
-              <p class="text-[10px] tracking-[0.2em] uppercase text-marble-400 mt-1">Years of<br>Craft</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Text -->
-        <div class="reveal">
-          <span class="inline-block text-[10px] font-medium tracking-[0.35em] uppercase text-gold-500/80 mb-4">Our Philosophy</span>
-          <h2 class="font-display text-4xl md:text-5xl font-semibold text-marble-50 tracking-tight leading-tight">
-            Crafted with<br><span class="text-gold-400">Obsessive Care</span>
-          </h2>
-          <div class="gold-divider max-w-[80px] mt-8 mb-8"></div>
-
-          <p class="text-lg text-marble-300/80 font-light leading-relaxed">
-            Maison Noir was born from a simple conviction: that coffee deserves the same reverence as fine wine. Every bean is traced to its farm, every roast profiled to its origin, and every cup prepared with precision that borders on devotion.
-          </p>
-          <p class="mt-6 text-marble-400/60 font-light leading-relaxed">
-            Our baristas train for over 200 hours before they ever pull a shot for a guest. We believe this rigor isn't pretension — it's respect. Respect for the farmers, the process, and ultimately, your moment of pause.
-          </p>
-
-          <!-- Stats -->
-          <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-gold-500/10">
-            <div>
-              <span class="font-display text-2xl font-bold text-gold-400">12</span>
-              <p class="text-xs text-marble-400/50 mt-1 tracking-wide">Single Origins</p>
-            </div>
-            <div>
-              <span class="font-display text-2xl font-bold text-gold-400">3</span>
-              <p class="text-xs text-marble-400/50 mt-1 tracking-wide">Roast Profiles</p>
-            </div>
-            <div>
-              <span class="font-display text-2xl font-bold text-gold-400">200+</span>
-              <p class="text-xs text-marble-400/50 mt-1 tracking-wide">Training Hours</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== TESTIMONIAL ===== -->
-  <section class="relative py-24 lg:py-32 marble-texture">
-    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center reveal">
-      <span class="iconify text-gold-500/30 mx-auto mb-8" data-icon="lucide:quote" data-width="48"></span>
-      <blockquote class="font-display text-2xl md:text-3xl lg:text-4xl font-normal text-marble-100 leading-snug italic">
-        "Maison Noir doesn't serve coffee. They perform it. Each cup is a masterclass in restraint and intensity."
-      </blockquote>
-      <div class="mt-10">
-        <p class="text-sm font-medium text-gold-400 tracking-wide">— James Whitmore</p>
-        <p class="text-xs text-marble-400/50 mt-1">Editor, The Artisan Quarterly</p>
-      </div>
-      <div class="flex justify-center gap-1 mt-8">
-        <span class="iconify text-gold-500" data-icon="lucide:star" data-width="14"></span>
-        <span class="iconify text-gold-500" data-icon="lucide:star" data-width="14"></span>
-        <span class="iconify text-gold-500" data-icon="lucide:star" data-width="14"></span>
-        <span class="iconify text-gold-500" data-icon="lucide:star" data-width="14"></span>
-        <span class="iconify text-gold-500" data-icon="lucide:star" data-width="14"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== LOCATION SECTION ===== -->
-  <section class="relative py-28 lg:py-36" id="location">
-    <div class="absolute inset-0 bg-espresso-950"></div>
-    <div class="ambient-glow right-0 top-0 opacity-30"></div>
-
-    <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
-      <!-- Section Header -->
-      <div class="text-center mb-20 reveal">
-        <span class="inline-block text-[10px] font-medium tracking-[0.35em] uppercase text-gold-500/80 mb-4">Visit Us</span>
-        <h2 class="font-display text-4xl md:text-5xl font-semibold text-marble-50 tracking-tight">
-          Find Your Way
-        </h2>
-        <div class="gold-divider max-w-xs mx-auto mt-8"></div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-        <!-- Map Placeholder -->
-        <div class="reveal relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[400px] rounded-sm overflow-hidden border border-gold-500/10">
-          <img src="https://picsum.photos/seed/cafe-interior-marble/800/600.jpg" alt="Maison Noir Interior" class="w-full h-full object-cover">
-          <div class="absolute inset-0 bg-espresso-950/30"></div>
-          <!-- Map Pin Overlay -->
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-            <div class="w-12 h-12 rounded-full bg-gold-500/20 backdrop-blur-sm border border-gold-500/30 flex items-center justify-center animate-pulse">
-              <span class="iconify text-gold-400" data-icon="lucide:map-pin" data-width="20"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Info -->
-        <div class="reveal flex flex-col justify-center">
-          <h3 class="font-display text-2xl font-semibold text-marble-100 mb-8">Maison Noir Café</h3>
-
-          <div class="space-y-8">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-sm bg-gold-500/10 border border-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <span class="iconify text-gold-400" data-icon="lucide:map-pin" data-width="16"></span>
-              </div>
-              <div>
-                <p class="text-sm font-medium text-marble-200">Address</p>
-                <p class="text-sm text-marble-400/60 mt-1 font-light">42 Rue de la Torréfaction<br>Le Marais, Paris 75004</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-sm bg-gold-500/10 border border-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <span class="iconify text-gold-400" data-icon="lucide:clock" data-width="16"></span>
-              </div>
-              <div>
-                <p class="text-sm font-medium text-marble-200">Hours</p>
-                <div class="mt-1 text-sm text-marble-400/60 font-light space-y-0.5">
-                  <p>Mon — Fri: 7:00 AM — 8:00 PM</p>
-                  <p>Sat — Sun: 8:00 AM — 9:00 PM</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-sm bg-gold-500/10 border border-gold-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <span class="iconify text-gold-400" data-icon="lucide:phone" data-width="16"></span>
-              </div>
-              <div>
-                <p class="text-sm font-medium text-marble-200">Contact</p>
-                <p class="text-sm text-marble-400/60 mt-1 font-light">+33 1 42 78 00 00<br>hello@maisonnoir.cafe</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Reserve Button -->
-          <div class="mt-12" id="reserve">
-            <a href="#" class="magnetic-btn inline-flex items-center gap-3 px-10 py-4 bg-gold-500 text-espresso-950 font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/20 transition-all duration-300" data-cursor data-magnetic id="reserveBtn">
-              <span class="iconify" data-icon="lucide:calendar" data-width="16"></span>
-              Reserve a Table
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== NEWSLETTER ===== -->
-  <section class="relative py-24 marble-texture">
-    <div class="max-w-2xl mx-auto px-6 lg:px-8 text-center reveal">
-      <span class="iconify text-gold-500/30 mx-auto mb-6" data-icon="lucide:mail" data-width="32"></span>
-      <h3 class="font-display text-2xl md:text-3xl font-semibold text-marble-50">Stay in the Loop</h3>
-      <p class="mt-4 text-marble-400/60 font-light">New roasts, seasonal specials, and exclusive events — delivered to your inbox.</p>
-
-      <form class="mt-10 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" id="newsletterForm">
-        <input
-          type="email"
-          placeholder="your@email.com"
-          required
-          class="flex-1 px-5 py-3.5 bg-espresso-900/80 border border-gold-500/10 rounded-sm text-sm text-marble-200 placeholder-marble-400/30 focus:outline-none focus:border-gold-500/30 focus:ring-1 focus:ring-gold-500/20 transition-all"
-          data-cursor
-          id="emailInput"
-        >
-        <button type="submit" class="magnetic-btn px-8 py-3.5 bg-gold-500 text-espresso-950 font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-gold-400 transition-colors" data-cursor data-magnetic>
-          Subscribe
-        </button>
-      </form>
-      <p class="mt-4 text-xs text-marble-400/30">No spam, ever. Unsubscribe anytime.</p>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="relative border-t border-gold-500/[0.06]">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
-
-        <!-- Brand -->
-        <div class="md:col-span-2">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-8 h-8 rounded-sm bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
-              <span class="iconify text-espresso-950" data-icon="lucide:coffee" data-width="16"></span>
-            </div>
-            <span class="font-display text-lg font-semibold text-marble-100 tracking-wide">MAISON NOIR</span>
-          </div>
-          <p class="text-sm text-marble-400/50 font-light leading-relaxed max-w-sm">
-            Artisanal coffee crafted with obsessive care. Every cup is a story — from farm to your hands.
-          </p>
-          <div class="flex items-center gap-4 mt-6">
-            <a href="#" class="w-9 h-9 rounded-sm bg-espresso-900 border border-gold-500/10 flex items-center justify-center text-marble-400 hover:text-gold-400 hover:border-gold-500/30 transition-all" data-cursor data-magnetic>
-              <span class="iconify" data-icon="lucide:instagram" data-width="16"></span>
-            </a>
-            <a href="#" class="w-9 h-9 rounded-sm bg-espresso-900 border border-gold-500/10 flex items-center justify-center text-marble-400 hover:text-gold-400 hover:border-gold-500/30 transition-all" data-cursor data-magnetic>
-              <span class="iconify" data-icon="lucide:twitter" data-width="16"></span>
-            </a>
-            <a href="#" class="w-9 h-9 rounded-sm bg-espresso-900 border border-gold-500/10 flex items-center justify-center text-marble-400 hover:text-gold-400 hover:border-gold-500/30 transition-all" data-cursor data-magnetic>
-              <span class="iconify" data-icon="lucide:facebook" data-width="16"></span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Links -->
-        <div>
-          <h4 class="text-xs font-medium tracking-[0.2em] uppercase text-gold-500/60 mb-6">Navigate</h4>
-          <ul class="space-y-3">
-            <li><a href="#menu" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Menu</a></li>
-            <li><a href="#about" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>About</a></li>
-            <li><a href="#location" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Location</a></li>
-            <li><a href="#reserve" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Reservations</a></li>
-          </ul>
-        </div>
-
-        <!-- Legal -->
-        <div>
-          <h4 class="text-xs font-medium tracking-[0.2em] uppercase text-gold-500/60 mb-6">Legal</h4>
-          <ul class="space-y-3">
-            <li><a href="#" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Privacy Policy</a></li>
-            <li><a href="#" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Terms of Service</a></li>
-            <li><a href="#" class="text-sm text-marble-400/60 hover:text-gold-400 transition-colors" data-cursor>Cookie Settings</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="gold-divider mt-12 mb-8"></div>
-
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="text-xs text-marble-400/30">© 2025 Maison Noir. All rights reserved.</p>
-        <p class="text-xs text-marble-400/20">Crafted with intention.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ===== TOAST NOTIFICATION ===== -->
-  <div class="fixed bottom-6 right-6 z-[70] toast bg-espresso-900/95 backdrop-blur-md border border-gold-500/20 px-6 py-4 rounded-sm shadow-2xl max-w-sm" id="toast">
-    <div class="flex items-start gap-3">
-      <span class="iconify text-gold-400 flex-shrink-0 mt-0.5" data-icon="lucide:check-circle" data-width="18"></span>
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
       <div>
-        <p class="text-sm font-medium text-marble-100" id="toastTitle">Success</p>
-        <p class="text-xs text-marble-400/60 mt-0.5" id="toastMessage">You've been subscribed to our newsletter.</p>
+        <div class="hero-badge reveal">
+          <span class="pulse-dot"></span>
+          <span>Now delivering in 12 cities nationwide</span>
+        </div>
+        <h1 class="reveal reveal-delay-1">
+          Taste the <span class="accent">extraordinary</span> in every bite.
+        </h1>
+        <p class="lead reveal reveal-delay-2">
+          Aura Food crafts chef-led culinary experiences from farm-fresh, locally sourced ingredients. Restaurant-quality dishes, designed for the way you live.
+        </p>
+        <div class="hero-ctas reveal reveal-delay-3">
+          <a href="#menu" class="btn btn-primary btn-large">Explore the Menu <span class="btn-arrow">→</span></a>
+          <a href="#benefits" class="btn btn-secondary btn-large">Watch Our Story</a>
+        </div>
+        <div class="hero-stats reveal reveal-delay-4">
+          <div>
+            <div class="stat-num">240k+</div>
+            <div class="stat-label">Happy Foodies</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div>
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Average Rating</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div>
+            <div class="stat-num">85+</div>
+            <div class="stat-label">Weekly Dishes</div>
+          </div>
+        </div>
       </div>
-      <button class="text-marble-400/40 hover:text-marble-200 ml-2 flex-shrink-0" onclick="hideToast()" data-cursor>
-        <span class="iconify" data-icon="lucide:x" data-width="14"></span>
-      </button>
+
+      <div class="hero-visual reveal reveal-delay-2">
+        <div class="hero-img-wrap">
+          <img src="https://images.pexels.com/photos/24246118/pexels-photo-24246118.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=720" alt="Gourmet dish beautifully presented in a white bowl" loading="eager" />
+        </div>
+        <div class="floating-card floating-card-1">
+          <span class="card-emoji">🥗</span>
+          <div class="card-text">
+            <strong>Fresh Today</strong>
+            <span>Locally sourced</span>
+          </div>
+        </div>
+        <div class="floating-card floating-card-2">
+          <div class="card-text">
+            <strong>Loved by foodies</strong>
+            <div class="stars">★★★★★</div>
+            <span>2,400+ reviews</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
-  <!-- ===== JAVASCRIPT ===== -->
-  <script>
-    // ===========================
-    // CUSTOM INTERACTIVE CURSOR
-    // ===========================
-    (function() {
-      const dot = document.getElementById('cursorDot');
-      const ring = document.getElementById('cursorRing');
+<!-- Social Proof -->
+<section class="social-proof">
+  <div class="container">
+    <p class="social-proof-label reveal">As featured in</p>
+    <div class="logo-row reveal reveal-delay-1">
+      <div class="logo-item">Bon Appétit</div>
+      <div class="logo-item">Eater</div>
+      <div class="logo-item">Food & Wine</div>
+      <div class="logo-item">The New York Times</div>
+      <div class="logo-item">Vogue Living</div>
+      <div class="logo-item">Condé Nast</div>
+    </div>
+  </div>
+</section>
 
-      // Only run on devices with fine pointer (mouse)
-      if (!window.matchMedia('(pointer: fine)').matches) return;
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-item">Chef-curated <span class="dot"></span></div>
+    <div class="marquee-item"><span class="accent">Farm</span> to table <span class="dot"></span></div>
+    <div class="marquee-item">Crafted with <span class="accent">love</span> <span class="dot"></span></div>
+    <div class="marquee-item">Award-winning flavors <span class="dot"></span></div>
+    <div class="marquee-item">Made fresh <span class="accent">daily</span> <span class="dot"></span></div>
+    <div class="marquee-item">Sustainable sourcing <span class="dot"></span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item">Chef-curated <span class="dot"></span></div>
+    <div class="marquee-item"><span class="accent">Farm</span> to table <span class="dot"></span></div>
+    <div class="marquee-item">Crafted with <span class="accent">love</span> <span class="dot"></span></div>
+    <div class="marquee-item">Award-winning flavors <span class="dot"></span></div>
+    <div class="marquee-item">Made fresh <span class="accent">daily</span> <span class="dot"></span></div>
+    <div class="marquee-item">Sustainable sourcing <span class="dot"></span></div>
+  </div>
+</div>
 
-      let mouseX = -100, mouseY = -100;
-      let dotX = -100, dotY = -100;
-      let ringX = -100, ringY = -100;
-      let isHovering = false;
-      let isClicking = false;
+<!-- Features -->
+<section id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">What makes us different</p>
+      <h2>Crafted for the <span class="accent">modern</span> food lover.</h2>
+      <p>Every plate is a small act of artistry — designed by chefs, made from scratch, and built around ingredients that actually taste like something.</p>
+    </div>
 
-      // Track mouse position
-      document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-      });
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Chef-Curated Daily</h3>
+        <p>Our rotating menu is designed by Michelin-trained chefs who obsess over flavor, texture, and presentation — every single day.</p>
+      </div>
 
-      // Click state
-      document.addEventListener('mousedown', () => {
-        isClicking = true;
-        dot.classList.add('clicking');
-        ring.classList.add('clicking');
-      });
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17a4 4 0 1 1-4-4 4 4 0 0 1 4 4z"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/><path d="M16 8l-4 4"/></svg>
+        </div>
+        <h3>Farm-Fresh Sourcing</h3>
+        <p>We partner with local farms and ethical suppliers within 100 miles — so what you eat today was picked this morning.</p>
+      </div>
 
-      document.addEventListener('mouseup', () => {
-        isClicking = false;
-        dot.classList.remove('clicking');
-        ring.classList.remove('clicking');
-      });
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Ready in 15 Minutes</h3>
+        <p>Skip the prep, skip the dishes. Heat, plate, and enjoy a restaurant-quality meal in the time it takes to pour a glass of wine.</p>
+      </div>
 
-      // Hover detection on interactive elements
-      const interactiveSelectors = 'a, button, [data-cursor], input, textarea, select, [data-magnetic]';
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Made for Your Body</h3>
+        <p>Choose from plant-based, keto, high-protein, and allergen-friendly menus — all built around your lifestyle, not the other way around.</p>
+      </div>
 
-      document.addEventListener('mouseover', (e) => {
-        if (e.target.closest(interactiveSelectors)) {
-          isHovering = true;
-          dot.classList.add('hovering');
-          ring.classList.add('hovering');
-        }
-      });
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Hyperlocal Delivery</h3>
+        <p>Cold-chain logistics that keep your meal at peak freshness from our kitchen to your doorstep — anywhere in the city, in under 30 minutes.</p>
+      </div>
 
-      document.addEventListener('mouseout', (e) => {
-        if (e.target.closest(interactiveSelectors)) {
-          isHovering = false;
-          dot.classList.remove('hovering');
-          ring.classList.remove('hovering');
-        }
-      });
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
+        </div>
+        <h3>Zero Food Waste</h3>
+        <p>Portion-perfect packaging made from compostable materials. We measure, weigh, and reduce — because great food shouldn't cost the earth.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-      // Smooth animation loop with requestAnimationFrame
-      function animateCursor() {
-        // Smooth trailing with lerp
-        const dotEase = 0.15;
-        const ringEase = 0.08;
+<!-- Product Showcase -->
+<section id="menu" class="showcase">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">This week's menu</p>
+      <h2>Signature <span class="accent">dishes</span>, ready to indulge.</h2>
+      <p>A rotating selection of chef-designed plates — each one balanced, beautiful, and made to be remembered.</p>
+    </div>
 
-        dotX += (mouseX - dotX) * dotEase;
-        dotY += (mouseY - dotY) * dotEase;
-        ringX += (mouseX - ringX) * ringEase;
-        ringY += (mouseY - ringY) * ringEase;
+    <div class="showcase-grid">
+      <article class="product-card reveal">
+        <div class="product-image">
+          <span class="product-tag">Chef's Pick</span>
+          <img src="https://images.pexels.com/photos/24186408/pexels-photo-24186408.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=600" alt="Truffle risotto with seasonal vegetables" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Truffle Risotto Bowl</h3>
+          <p class="product-desc">Arborio rice, black truffle, aged parmesan, fresh herbs.</p>
+          <div class="product-bottom">
+            <span class="product-price">$18</span>
+            <button class="product-add" aria-label="Add to cart">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
 
-        dot.style.left = dotX + 'px';
-        dot.style.top = dotY + 'px';
-        ring.style.left = ringX + 'px';
-        ring.style.top = ringY + 'px';
+      <article class="product-card reveal reveal-delay-1">
+        <div class="product-image">
+          <span class="product-tag">New</span>
+          <img src="https://images.pexels.com/photos/842545/pexels-photo-842545.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=600" alt="Mediterranean grilled chicken salad" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Mediterranean Harvest</h3>
+          <p class="product-desc">Grilled chicken, heirloom tomatoes, olives, lemon tahini.</p>
+          <div class="product-bottom">
+            <span class="product-price">$16</span>
+            <button class="product-add" aria-label="Add to cart">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
 
-        requestAnimationFrame(animateCursor);
+      <article class="product-card reveal reveal-delay-2">
+        <div class="product-image">
+          <span class="product-tag">Plant-Based</span>
+          <img src="https://images.pexels.com/photos/15671324/pexels-photo-15671324.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=600" alt="Plant-based Buddha bowl with fresh greens" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Green Goddess Bowl</h3>
+          <p class="product-desc">Quinoa, edamame, avocado, miso ginger dressing.</p>
+          <div class="product-bottom">
+            <span class="product-price">$15</span>
+            <button class="product-add" aria-label="Add to cart">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-3">
+        <div class="product-image">
+          <span class="product-tag">Limited</span>
+          <img src="https://images.pexels.com/photos/24246115/pexels-photo-24246115.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=600" alt="Saffron seafood paella" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Saffron Coast Paella</h3>
+          <p class="product-desc">Tiger prawns, mussels, saffron rice, smoked paprika.</p>
+          <div class="product-bottom">
+            <span class="product-price">$22</span>
+            <button class="product-add" aria-label="Add to cart">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section id="benefits">
+  <div class="container">
+    <div class="benefits-grid">
+      <div>
+        <p class="eyebrow reveal">Why foodies choose us</p>
+        <h2 class="reveal reveal-delay-1" style="font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 1rem 0 1.5rem;">
+          More than a meal. <span class="instrument" style="color: #d4a574;">A ritual.</span>
+        </h2>
+        <p class="reveal reveal-delay-2" style="color: #b5b0a4; font-size: 1.05rem; line-height: 1.7;">
+          We believe that how you eat shapes how you live. That's why every Aura meal is built to nourish both the body and the moment.
+        </p>
+
+        <ul class="benefits-list">
+          <li class="reveal">
+            <span class="check-mark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <strong>Sourced within 100 miles</strong>
+              <span>Hyperlocal partnerships that reduce footprint and elevate flavor.</span>
+            </div>
+          </li>
+          <li class="reveal reveal-delay-1">
+            <span class="check-mark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <strong>No artificial anything</strong>
+              <span>Real ingredients, real flavor — no fillers, no preservatives, no shortcuts.</span>
+            </div>
+          </li>
+          <li class="reveal reveal-delay-2">
+            <span class="check-mark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <strong>Designed by chefs, for you</strong>
+              <span>Menus built by culinary artists trained at the world's best kitchens.</span>
+            </div>
+          </li>
+          <li class="reveal reveal-delay-3">
+            <span class="check-mark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <strong>Pause or cancel anytime</strong>
+              <span>Flexible plans that fit your life — not the other way around.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="benefits-visual reveal">
+        <img src="https://images.pexels.com/photos/4038760/pexels-photo-4038760.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=800&w=800" alt="Fresh ingredients laid out on a wooden table" loading="lazy" />
+        <div class="benefits-badge">
+          <div class="num">98%</div>
+          <p><strong>Customer satisfaction</strong><br>From over 240k+ meals served.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Loved by foodies</p>
+      <h2>What our <span class="accent">community</span> says.</h2>
+      <p>Real reviews from people who treat every meal like a moment worth savoring.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <article class="testimonial-card reveal">
+        <div style="color: #d4a574; font-size: 0.9rem;">★★★★★</div>
+        <p class="testimonial-quote">"Aura completely changed how I think about weekday dinners. It's the only food delivery that actually feels like I cooked it myself — but better."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SM</div>
+          <div class="testimonial-info">
+            <strong>Sophie Martinez</strong>
+            <span>Food blogger · NYC</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal reveal-delay-1">
+        <div style="color: #d4a574; font-size: 0.9rem;">★★★★★</div>
+        <p class="testimonial-quote">"The truffle risotto is genuinely better than the one I had in Tuscany last summer. I keep three meals in my fridge at all times now."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JC</div>
+          <div class="testimonial-info">
+            <strong>James Chen</strong>
+            <span>Software engineer · SF</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal reveal-delay-2">
+        <div style="color: #d4a574; font-size: 0.9rem;">★★★★★</div>
+        <p class="testimonial-quote">"I'm a personal trainer and I'm picky about macros. Aura's high-protein menu is the only one that doesn't taste like 'health food.' Love it."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AR</div>
+          <div class="testimonial-info">
+            <strong>Aisha Rodriguez</strong>
+            <span>Coach · Austin</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Choose your plan</p>
+      <h2>Eat well, <span class="accent">your way.</span></h2>
+      <p>Flexible plans for every appetite. Switch, pause, or cancel any time — no questions asked.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <h3 class="pricing-name">Starter</h3>
+        <p class="pricing-desc">Perfect for trying us out or busy weeks.</p>
+        <div class="pricing-amount">
+          <span class="price">$89</span>
+          <span class="period">/ week</span>
+        </div>
+        <p style="color: #8a857a; font-size: 0.85rem;">5 meals · 1 person</p>
+        <ul class="pricing-features">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> 5 chef-curated meals</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Free delivery</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Weekly menu rotation</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Cancel anytime</li>
+        </ul>
+        <a href="#cta" class="btn btn-secondary">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <span class="pricing-badge">Most Popular</span>
+        <h3 class="pricing-name">Signature</h3>
+        <p class="pricing-desc">For foodies who want the full experience.</p>
+        <div class="pricing-amount">
+          <span class="price">$149</span>
+          <span class="period">/ week</span>
+        </div>
+        <p style="color: #8a857a; font-size: 0.85rem;">10 meals · 1–2 people</p>
+        <ul class="pricing-features">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> 10 chef-curated meals</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Priority delivery</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Premium & seasonal dishes</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Custom dietary preferences</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Exclusive chef's table drops</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary">Start Eating Better <span class="btn-arrow">→</span></a>
+      </div>
+
+      <div class="pricing-card reveal reveal-delay-2">
+        <h3 class="pricing-name">Family</h3>
+        <p class="pricing-desc">Whole household, one delicious plan.</p>
+        <div class="pricing-amount">
+          <span class="price">$239</span>
+          <span class="period">/ week</span>
+        </div>
+        <p style="color: #8a857a; font-size: 0.85rem;">20 meals · 3–4 people</p>
+        <ul class="pricing-features">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> 20 chef-curated meals</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Express delivery</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Kid-friendly options</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Family-style sides included</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Dedicated concierge</li>
+        </ul>
+        <a href="#cta" class="btn btn-secondary">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Questions, answered</p>
+      <h2>Everything you <span class="accent">need to know.</span></h2>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>How does Aura Food delivery work?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Choose your plan, customize your preferences, and we'll deliver fresh, chef-made meals straight to your door on a schedule that suits you. Heat in 15 minutes or less — that's it.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Where do you source your ingredients?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            We partner with over 80 local farms and ethical producers within 100 miles of our kitchens. Every ingredient is traceable — we name the farm on the label.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Can I customize for dietary needs?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Absolutely. We offer plant-based, keto, high-protein, gluten-free, dairy-free, and allergen-friendly menus. You can filter or fully customize your weekly selection.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>How long do the meals stay fresh?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Meals stay fresh in your fridge for up to 7 days, thanks to our compostable cold-chain packaging. We recommend eating them within the first 4 days for the best experience.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Can I pause or cancel my subscription?</span>
+          <span class="faq-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Of course. Pause, skip, or cancel any time from your account dashboard — no fees, no friction, no awkward phone calls.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section">
+  <div class="container">
+    <div class="cta-card reveal">
+      <p class="eyebrow" style="margin-bottom: 1rem;">Ready to taste the difference?</p>
+      <h2>Your next <span class="accent">favorite meal</span> is one bite away.</h2>
+      <p>Join 240,000+ food lovers eating better, fresher, and more beautifully. Get $20 off your first week with code AURA20.</p>
+      <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Welcome aboard ✓'; this.querySelector('input').value='';">
+        <input type="email" class="cta-input" placeholder="Enter your email" required aria-label="Email address" />
+        <button type="submit" class="btn btn-primary btn-large">Claim $20 Off <span class="btn-arrow">→</span></button>
+      </form>
+      <p style="font-size: 0.78rem; color: #8a857a; margin-top: 1.25rem;">No commitment. Cancel anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark">A</span>
+          <span>Aura Food</span>
+        </a>
+        <p>Chef-led, farm-fresh, and made for the way you live. Taste the extraordinary.</p>
+        <div class="footer-social" aria-label="Social media">
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#">This Week</a></li>
+          <li><a href="#">Plant-Based</a></li>
+          <li><a href="#">High-Protein</a></li>
+          <li><a href="#">Family Meals</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Delivery</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Aura Food. Crafted with care.</p>
+      <p>Made for food lovers, by food lovers.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============== STICKY NAVBAR ==============
+  const navbar = document.getElementById('navbar');
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const current = window.scrollY;
+    navbar.classList.toggle('scrolled', current > 30);
+    lastScroll = current;
+  }, { passive: true });
+
+  // ============== MOBILE MENU ==============
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+    mobileMenu.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', false);
+    document.body.style.overflow = '';
+  }));
+
+  // ============== SCROLL REVEAL ==============
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       }
-
-      animateCursor();
-
-      // Hide cursor when leaving window
-      document.addEventListener('mouseleave', () => {
-        dot.style.opacity = '0';
-        ring.style.opacity = '0';
-      });
-
-      document.addEventListener('mouseenter', () => {
-        dot.style.opacity = '1';
-        ring.style.opacity = '1';
-      });
-    })();
-
-    // ===========================
-    // MAGNETIC SNAP EFFECT
-    // ===========================
-    (function() {
-      if (!window.matchMedia('(pointer: fine)').matches) return;
-
-      const magnetics = document.querySelectorAll('[data-magnetic]');
-      const strength = 0.3;
-
-      magnetics.forEach(el => {
-        el.addEventListener('mousemove', (e) => {
-          const rect = el.getBoundingClientRect();
-          const x = e.clientX - rect.left - rect.width / 2;
-          const y = e.clientY - rect.top - rect.height / 2;
-
-          el.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
-        });
-
-        el.addEventListener('mouseleave', () => {
-          el.style.transform = 'translate(0, 0)';
-        });
-      });
-    })();
-
-    // ===========================
-    // STICKY NAV WITH BLUR
-    // ===========================
-    (function() {
-      const nav = document.getElementById('mainNav');
-      let lastScroll = 0;
-
-      window.addEventListener('scroll', () => {
-        const currentScroll = window.scrollY;
-
-        if (currentScroll > 50) {
-          nav.classList.add('nav-scrolled');
-        } else {
-          nav.classList.remove('nav-scrolled');
-        }
-
-        lastScroll = currentScroll;
-      }, { passive: true });
-    })();
-
-    // ===========================
-    // MOBILE MENU
-    // ===========================
-    (function() {
-      const openBtn = document.getElementById('openMobileMenu');
-      const closeBtn = document.getElementById('closeMobileMenu');
-      const menu = document.getElementById('mobileMenu');
-      const links = menu.querySelectorAll('.mobile-nav-link, a[href="#reserve"]');
-
-      openBtn.addEventListener('click', () => {
-        menu.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      });
-
-      closeBtn.addEventListener('click', () => {
-        menu.classList.remove('open');
-        document.body.style.overflow = '';
-      });
-
-      links.forEach(link => {
-        link.addEventListener('click', () => {
-          menu.classList.remove('open');
-          document.body.style.overflow = '';
-        });
-      });
-    })();
-
-    // ===========================
-    // SCROLL REVEAL ANIMATIONS
-    // ===========================
-    (function() {
-      const reveals = document.querySelectorAll('.reveal');
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry, index) => {
-          if (entry.isIntersecting) {
-            // Stagger the animation slightly
-            setTimeout(() => {
-              entry.target.classList.add('visible');
-            }, index * 80);
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      });
-
-      reveals.forEach(el => observer.observe(el));
-    })();
-
-    // ===========================
-    // SMOOTH SCROLL FOR ANCHOR LINKS
-    // ===========================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      });
     });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // ===========================
-    // NEWSLETTER FORM
-    // ===========================
-    (function() {
-      const form = document.getElementById('newsletterForm');
-      const emailInput = document.getElementById('emailInput');
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const email = emailInput.value.trim();
-
-        if (email) {
-          showToast('Welcome to Maison Noir', `We'll be sending updates to ${email}`);
-          emailInput.value = '';
-        }
+  // ============== FAQ ACCORDION ==============
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
       });
-    })();
-
-    // ===========================
-    // RESERVE BUTTON
-    // ===========================
-    document.getElementById('reserveBtn').addEventListener('click', (e) => {
-      e.preventDefault();
-      showToast('Reservation Request', 'Our team will contact you shortly to confirm.');
+      // Open current (if it was closed)
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
+  });
 
-    // ===========================
-    // TOAST NOTIFICATION
-    // ===========================
-    let toastTimeout;
+  // ============== SMOOTH SCROLL ==============
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href === '#' || href === '') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const y = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  });
 
-    function showToast(title, message) {
-      const toast = document.getElementById('toast');
-      const toastTitle = document.getElementById('toastTitle');
-      const toastMessage = document.getElementById('toastMessage');
-
-      toastTitle.textContent = title;
-      toastMessage.textContent = message;
-      toast.classList.add('show');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(hideToast, 5000);
+  // ============== PARALLAX ON ORBS ==============
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const scrolled = window.scrollY;
+        const orbs = document.querySelectorAll('.orb');
+        orbs.forEach((orb, i) => {
+          const speed = (i + 1) * 0.05;
+          orb.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+        ticking = false;
+      });
+      ticking = true;
     }
+  }, { passive: true });
 
-    function hideToast() {
-      const toast = document.getElementById('toast');
-      toast.classList.remove('show');
-    }
-  </script>
+  // ============== ADD TO CART INTERACTION ==============
+  document.querySelectorAll('.product-add').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const original = btn.innerHTML;
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      btn.style.background = '#d4a574';
+      btn.style.color = '#0a0a0a';
+      setTimeout(() => {
+        btn.innerHTML = original;
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 1500);
+    });
+  });
+</script>
 
 </body>
 </html>
